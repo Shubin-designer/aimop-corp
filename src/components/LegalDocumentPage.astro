@@ -1,0 +1,56 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { parseLegalDocument } from '../lib/parse-legal-document';
+import '../styles/legal-document.css';
+
+interface Props {
+  title: string;
+  description: string;
+  overline: string;
+  rawText: string;
+  sourcePath?: string;
+  skipStartsWith?: string;
+  subheadingPattern?: RegExp;
+  paragraphStarts?: string[];
+}
+
+const {
+  title,
+  description,
+  overline,
+  rawText,
+  sourcePath,
+  skipStartsWith,
+  subheadingPattern,
+  paragraphStarts,
+} = Astro.props;
+
+const blocks = parseLegalDocument(rawText, { skipStartsWith, subheadingPattern, paragraphStarts });
+---
+
+<SiteLayout title={`${title} — АИ МОП`} description={description}>
+  <SiteHeader />
+  <main class="legal-page">
+    <header class="legal-hero">
+      <div class="legal-shell">
+        <p class="overline">[ {overline} ]</p>
+        <h1>{title}</h1>
+        <p class="legal-hero__lead">{description}</p>
+        {sourcePath && (
+          <a class="button button--secondary button--lg legal-source-link" href={sourcePath} target="_blank" rel="noopener">Открыть оригинал PDF</a>
+        )}
+      </div>
+    </header>
+
+    <article class="legal-document legal-shell">
+      {blocks.map((block) => {
+        if (block.type === 'heading') return <h2>{block.text}</h2>;
+        if (block.type === 'list') return <ul>{block.items?.map((item) => <li>{item}</li>)}</ul>;
+        return <p>{block.text}</p>;
+      })}
+    </article>
+  </main>
+  <SiteFooter />
+</SiteLayout>

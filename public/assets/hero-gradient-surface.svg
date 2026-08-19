@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 0 1856 842" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="surface" x1="960" y1="28.554" x2="960" y2="842" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbfbfd" stop-opacity="0"/>
+      <stop offset=".153896" stop-color="#fbfbfd"/>
+      <stop offset="1" stop-color="#8479e8"/>
+    </linearGradient>
+    <filter id="blur" x="-114" y="-8" width="2148" height="964" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="57"/>
+    </filter>
+  </defs>
+  <g filter="url(#blur)">
+    <path d="M1920 106C1920 274.793 1490.19 506.519 960 506.519C429.807 506.519 0 274.793 0 106C0 247.554 0 842 0 842H1920C1920 842 1920 329.007 1920 106Z" fill="#d9d9d9"/>
+    <path d="M1920 106C1920 274.793 1490.19 506.519 960 506.519C429.807 506.519 0 274.793 0 106C0 247.554 0 842 0 842H1920C1920 842 1920 329.007 1920 106Z" fill="url(#surface)"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+---
+import LegalDocumentPage from '../../components/LegalDocumentPage.astro';
+import consentText from '../../data/legal/consent.txt?raw';
+---
+
+<LegalDocumentPage
+  title="Согласие на обработку персональных данных"
+  description="Условия обработки персональных данных посетителей сайта, клиентов и контрагентов ООО «АИ МОП»."
+  overline="документы"
+  rawText={consentText}
+  subheadingPattern={/^[12]\)\s/u}
+  paragraphStarts={[
+    'Перечень персональных данных',
+    'Оператор вправе',
+    'Настоящее согласие',
+    'Согласие на обработку персональных данных действует',
+  ]}
+/>

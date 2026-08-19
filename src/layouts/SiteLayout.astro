@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+  socialImage?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, socialImage, structuredData } = Astro.props;
+const canonicalPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site) : new URL(canonicalPath, Astro.url);
+const socialImageUrl = socialImage ? new URL(socialImage, canonicalUrl) : undefined;
+const serializedStructuredData = structuredData
+  ? JSON.stringify(structuredData).replaceAll('<', '\\u003c')
+  : undefined;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#fbfbfd" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="author" href="/humans.txt" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="АИ МОП" />
+    <meta property="og:locale" content="ru_RU" />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    <link rel="preload" href="/assets/fonts/MartianGrotesk-VFVF.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/assets/fonts/GeistVariableVF.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    {serializedStructuredData && <script type="application/ld+json" is:inline set:html={serializedStructuredData}></script>}
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/site-ui';
+    </script>
+  </body>
+</html>

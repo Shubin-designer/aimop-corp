@@ -1,0 +1,14 @@
+---
+interface Props { step: number; }
+const { step } = Astro.props;
+const points = Array.from({ length: 5 }, (_, index) => index + 1);
+---
+
+<div class="registration-progress" role="progressbar" aria-label="Шаг регистрации" aria-valuemin="1" aria-valuemax="5" aria-valuenow={step}>
+  {points.map((point) => (
+    <>
+      <span class:list={['registration-progress__point', { 'is-current': point === step, 'is-complete': point < step }]}></span>
+      {point < points.length && <span class:list={['registration-progress__line', { 'is-complete': point < step }]}></span>}
+    </>
+  ))}
+</div>

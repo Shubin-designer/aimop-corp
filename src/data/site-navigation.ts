@@ -1,0 +1,160 @@
+export interface SiteLink {
+  label: string;
+  href: string;
+  compact?: boolean;
+  external?: boolean;
+}
+
+export interface FooterGroup {
+  title: string;
+  href?: string;
+  links: SiteLink[];
+}
+
+export const primaryNavigation: SiteLink[] = [
+  { label: 'Продукт', href: '/product' },
+  { label: 'Решения', href: '/solutions' },
+  { label: 'Отрасли', href: '/industries' },
+  { label: 'Кейсы', href: '/cases' },
+  { label: 'Партнёрам', href: '/for-partners' },
+  { label: 'Компания', href: '/company' },
+];
+
+export const footerGroups: FooterGroup[] = [
+  {
+    title: 'Продукт',
+    href: '/product',
+    links: [
+      { label: 'Голосовые AI-агенты', href: '/product/voice-agents' },
+      { label: 'Текстовые AI-агенты', href: '/product/text-agents', compact: true },
+      { label: 'Интеграции', href: '/product/integrations' },
+      { label: 'Безопасность', href: '/product/security' },
+      { label: 'Стоимость', href: '/pricing' },
+    ],
+  },
+  {
+    title: 'Решения',
+    href: '/solutions',
+    links: [
+      { label: 'Обработка входящих', href: '/solutions/inbound' },
+      { label: 'Квалификация лидов', href: '/solutions/lead-qualification', compact: true },
+      { label: 'Реактивация базы', href: '/solutions/reactivation' },
+      { label: 'Исходящие коммуникации', href: '/solutions/outbound' },
+      { label: 'Клиентская поддержка', href: '/solutions/customer-support' },
+    ],
+  },
+  {
+    title: 'Отрасли',
+    href: '/industries',
+    links: [
+      { label: 'Недвижимость', href: '/industries/real-estate' },
+      { label: 'Стоматология', href: '/industries/stomatology' },
+      { label: 'Бьюти', href: '/industries/beauty' },
+      { label: 'Фитнес и велнес', href: '/industries/fitness' },
+      { label: 'Ремонт', href: '/industries/repair' },
+      { label: 'HR и рекрутинг', href: '/industries/hr' },
+      { label: 'Юридические услуги', href: '/industries/legal' },
+      { label: 'Онлайн-образование', href: '/industries/education' },
+      { label: 'Логистика', href: '/industries/logistics' },
+      { label: 'Строительство', href: '/industries/construction' },
+    ],
+  },
+  {
+    title: 'Кейсы',
+    href: '/cases',
+    links: [
+      { label: 'Бьюти', href: '/cases/beauty' },
+    ],
+  },
+  {
+    title: 'Партнёрам',
+    href: '/for-partners',
+    links: [
+      { label: 'Агентская программа', href: '/for-partners/agent-program', compact: true },
+      { label: 'Технологическое партнёрство', href: '/for-partners/technology-program' },
+      { label: 'Стать партнёром', href: '/for-partners/apply' },
+    ],
+  },
+  {
+    title: 'Компания',
+    links: [
+      { label: 'О компании', href: '/company' },
+      { label: 'Карьера', href: '/company/careers', compact: true },
+      { label: 'Контакты', href: '/contacts' },
+      { label: 'Блог', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Поддержка',
+    links: [
+      { label: 'Документация', href: '/docs' },
+      { label: 'Центр помощи', href: '/help', compact: true },
+    ],
+  },
+  {
+    title: 'Медиа',
+    links: [
+      { label: 'Telegram', href: 'https://t.me/aimopru', external: true },
+      { label: 'MAX', href: 'https://max.ru/id9724229465_biz', external: true },
+      { label: 'VK', href: 'https://vk.com/aimop', external: true },
+      { label: 'RuTube', href: 'https://rutube.ru/channel/69585448/', external: true },
+      { label: 'vc.ru', href: 'https://vc.ru/id5911751', external: true },
+    ],
+  },
+];
+
+export const legalLinks: SiteLink[] = [
+  { label: 'Политика конфиденциальности', href: '/legal/privacy' },
+  { label: 'Согласие на обработку данных', href: '/legal/consent' },
+  { label: 'Публичная оферта', href: '/legal/offer' },
+  { label: 'Условия оплаты', href: '/legal/payment' },
+  { label: 'Политика файлов cookie', href: '/legal/cookies' },
+];
+
+// Only concrete URLs belong in the sitemap. Dynamic templates such as
+// /cases/[case-name] are added automatically when their pages are created.
+export const sitemapRoutes = [
+  '/',
+  '/product',
+  '/product/voice-agents',
+  '/product/text-agents',
+  '/product/integrations',
+  '/product/security',
+  '/pricing',
+  '/solutions',
+  '/solutions/inbound',
+  '/solutions/lead-qualification',
+  '/solutions/reactivation',
+  '/solutions/outbound',
+  '/solutions/customer-support',
+  '/industries',
+  '/industries/real-estate',
+  '/industries/stomatology',
+  '/industries/beauty',
+  '/industries/fitness',
+  '/industries/repair',
+  '/industries/hr',
+  '/industries/legal',
+  '/industries/education',
+  '/industries/logistics',
+  '/industries/construction',
+  '/cases',
+  '/cases/beauty',
+  '/for-partners',
+  '/for-partners/agent-program',
+  '/for-partners/technology-program',
+  '/for-partners/apply',
+  '/company',
+  '/company/careers',
+  '/contacts',
+  '/blog',
+  '/resources',
+  '/docs',
+  '/help',
+  '/legal/privacy',
+  '/legal/consent',
+  '/legal/terms',
+  '/legal/offer',
+  '/legal/payment',
+  '/legal/cookies',
+] as const;

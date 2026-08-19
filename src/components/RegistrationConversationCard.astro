@@ -1,0 +1,44 @@
+---
+const conversations = [
+  [
+    'Хочу создать голосовых ассистентов',
+    'для автоматизации звонков по базе',
+    'данных из Bitrix24 для сети',
+    'стоматологических клиник',
+  ],
+  [
+    'Хочу обрабатывать обращения',
+    'с сайта и из Telegram для агентства',
+    'недвижимости, а готовых клиентов',
+    'передавать менеджерам',
+  ],
+  [
+    'Хочу вернуть клиентов фитнес-клуба,',
+    'которые давно не продлевали абонемент,',
+    'и записывать их на пробную',
+    'тренировку',
+  ],
+  [
+    'Хочу проводить квалификацию',
+    'кандидатов, уточнять опыт и ожидания',
+    'по зарплате и передавать',
+    'подходящих рекрутеру',
+  ],
+] as const;
+---
+
+<div class="registration-visual__card">
+  <p class="registration-visual__question">Что вы хотите создать?</p>
+  <div class="registration-visual__answers">
+    <div class="registration-visual__drum" data-registration-drum>
+      {conversations.map((lines, index) => (
+        <div class:list={['registration-visual__drum-panel', { 'is-current': index === 0 }]} style={`--message-angle: ${index * -90}deg`} data-registration-drum-panel>
+          <p class="registration-visual__answer">
+            {lines.map((line) => <span>{line}</span>)}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="registration-visual__reply">Отлично! Создайте аккаунт и мы продолжим.</p>
+</div>

@@ -1,0 +1,440 @@
+---
+import SiteLayout from '../src/layouts/SiteLayout.astro';
+import SiteHeader from '../src/components/SiteHeader.astro';
+import SiteFooter from '../src/components/SiteFooter.astro';
+import VoiceOrb from '../src/components/VoiceOrb.astro';
+import './incoming.css';
+
+const heroGradientCells = [
+  { x: 0, y: 22.12, height: 77.88, surfaceHeight: 128.4 },
+  { x: 12.5, y: 39.46, height: 60.54, surfaceHeight: 165.18 },
+  { x: 25, y: 45.4, height: 54.6, surfaceHeight: 183.15 },
+  { x: 37.5, y: 53.71, height: 46.29, surfaceHeight: 216.03 },
+  { x: 50, y: 53.71, height: 46.29, surfaceHeight: 216.03 },
+  { x: 62.5, y: 45.4, height: 54.6, surfaceHeight: 183.15 },
+  { x: 75, y: 39.46, height: 60.54, surfaceHeight: 165.18 },
+  { x: 87.5, y: 22.12, height: 77.88, surfaceHeight: 128.4 },
+];
+
+const painPoints = [
+  'Реклама приводит заявки, но часть клиентов уходит до разговора с менеджером',
+  'Вечером и в выходные обращения ждут начала рабочего дня',
+  'Менеджеры вынуждены перерабатывать заявки вручную',
+  'При росте потока приходится искать и обучать дополнительных сотрудников',
+];
+
+const examples = [
+  {
+    title: 'Входящий звонок: консультация по продукту',
+    copy: 'Клиент задаёт вопросы, AI-агент уточняет потребность и помогает подобрать решение.',
+    audioSrc: '/assets/audio/inbound-consultation.mp3',
+    duration: '3:24',
+  },
+  {
+    title: 'Входящий звонок: запись на встречу',
+    copy: 'AI-агент уточняет удобное время, собирает данные и подтверждает запись.',
+    audioSrc: '/assets/audio/inbound-appointment.mp3',
+    duration: '3:50',
+  },
+];
+
+const benefits = [
+  { icon: 'icon-24-hours.svg', title: 'Клиенты получают ответ в любое время', copy: 'Звонки и сообщения принимаются 24/7' },
+  { icon: 'icon-chatbot.svg', title: 'Результат разговора сохраняется в CRM', copy: 'Контакты, содержание обращения и собранные данные фиксируются автоматически' },
+  { icon: 'icon-desktop-down.svg', title: 'Менеджеры получают подготовленные обращения', copy: 'Запрос уже уточнен, клиент квалифицирован, спам и нецелевые обращения отсеяны' },
+  { icon: 'icon-user-star.svg', title: 'Менеджеры сосредоточены на продажах и ключевых вопросах', copy: 'Повторяющуюся обработку входящих берёт на себя AI-агент' },
+];
+
+const steps = [
+  ['Разбираем ваш процесс', 'Изучаем продукт, типы обращений, критерии квалификации и правила передачи диалога менеджеру'],
+  ['Настраиваем сценарии и интеграции', 'Подключаем телефонию, мессенджеры, CRM и другие необходимые системы'],
+  ['Запускаем пилот', 'Проверяем работу на ограниченном потоке и оцениваем качество обработки'],
+  ['Масштабируем и улучшаем', 'Подключаем основной поток, отслеживаем показатели и корректируем сценарии'],
+];
+
+const beforeMetrics = [
+  { value: '2400', label: 'Обработано контактов', note: '−31% от базы' },
+  { value: '744', label: 'Установлено контактов', note: '31% конверсия' },
+  { value: '96', label: 'Записей на приём', note: '4% от обработанных' },
+  { value: '66', label: 'визитов' },
+  { value: '69%', label: 'доходимость' },
+];
+
+const afterMetrics = [
+  { value: '13 800', label: 'Обработано контактов', note: '+475% рост' },
+  { value: '4 968', label: 'Установлено контактов', note: '36% конверсия' },
+  { value: '511', label: 'Записей на приём', note: '3.7% от обработанных' },
+  { value: '363', label: 'визита' },
+  { value: '71%', label: 'доходимость' },
+];
+
+const cases = ['Стоматология', 'Кейс-2', 'Кейс-3'];
+
+const control = [
+  ['Правила общения', 'Определяете, какую информацию использует AI-агент, что он может делать и какие сценарии соблюдает'],
+  ['Передача сотруднику', 'Задаёте ситуации, в которых к обращению должен подключиться человек'],
+  ['История обращений', 'Видите записи, расшифровки и данные, собранные во время разговора'],
+  ['Качество диалогов', 'Отслеживаете результаты и корректируете сценарии по мере работы'],
+];
+
+const alternatives = [
+  { icon: 'icon-user-dollar.svg', title: 'Нанять дополнительных операторов', copy: 'Привычный формат работы, но по мере роста требуется снова искать, обучать и выводить сотрудников в смены' },
+  { icon: 'icon-phone-call.svg', title: 'Передать обращения колл-центру', copy: 'Можно быстро увеличить доступную мощность, но качество общения и клиентский контекст зависят от подрядчика' },
+  { icon: 'icon-user-exclamation.svg', title: 'Оставить обращения менеджерам', copy: 'Не требует внедрения нового решения, но повторяющиеся задачи конкурируют с продажами за время команды' },
+];
+
+const faq = [
+  ['Сможет ли AI-агент заменить живого оператора полностью?', 'Типовые обращения закрывает сам, а нестандартные передаёт менеджеру с полным контекстом диалога.'],
+  ['Клиент точно не поймёт, что говорит с AI-агентом?', 'AI-агент поддерживает естественный темп разговора, делает паузы и реагирует на ответы клиента.'],
+  ['Работает ли AI-агент не только со звонками?', 'Да, он работает со звонками, сообщениями на сайте, в мессенджерах и социальных сетях.'],
+  ['Что если клиент задаёт нестандартный вопрос?', 'Сценарий определяет, когда уточнить вопрос, передать диалог сотруднику или зафиксировать обратный звонок.'],
+  ['Придётся ли менять телефонию или CRM?', 'Нет. Мы подключаемся к привычным системам или оцениваем возможность интеграции с вашей инфраструктурой.'],
+];
+
+const inboundServiceStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': 'https://ai-mop.ru/solutions/inbound#service',
+  name: 'Обработка входящих обращений',
+  serviceType: 'Автоматизация обработки входящих звонков и сообщений',
+  url: 'https://ai-mop.ru/solutions/inbound',
+  description: 'AI-агенты для обработки звонков и сообщений 24/7.',
+  areaServed: {
+    '@type': 'Country',
+    name: 'Россия',
+  },
+  provider: {
+    '@type': 'Organization',
+    '@id': 'https://ai-mop.ru/#organization',
+    name: 'АИ МОП',
+    alternateName: 'AI МОП',
+    url: 'https://ai-mop.ru/',
+    sameAs: [
+      'https://t.me/aimopru',
+      'https://max.ru/id9724229465_biz',
+      'https://vk.com/aimop',
+      'https://rutube.ru/channel/69585448/',
+      'https://vc.ru/id5911751',
+    ],
+  },
+};
+
+---
+
+<SiteLayout
+  title="Обработка входящих — АИ МОП"
+  description="AI-агенты для обработки звонков и сообщений 24/7"
+  structuredData={inboundServiceStructuredData}
+>
+  <main class="incoming-page">
+    <SiteHeader />
+
+    <section class="hero" id="top">
+
+      <div class="hero-stage">
+        <div class="hero-gradient" aria-hidden="true">
+          {heroGradientCells.map((cell, index) => (
+            <span
+              class="hero-gradient-cell"
+              style={`--cell-x:${cell.x}%;--cell-y:${cell.y}%;--cell-height:${cell.height}%;--surface-height:${cell.surfaceHeight}%;--surface-x:${index * -100}%`}
+            >
+              <img src="/assets/hero-gradient-surface.svg" alt="" width="1856" height="842" draggable="false" />
+            </span>
+          ))}
+
+          <svg class="hero-gradient-lines" viewBox="32 0 1856 842" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="hero-line-gradient" x1="0" y1="51" x2="0" y2="842" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbfbfd" />
+                <stop offset="1" stop-color="#bbb6ed" />
+              </linearGradient>
+            </defs>
+            {[264, 496, 728, 960, 1192, 1424, 1656, 1888].map((x) => (
+              <line class="hero-gradient-line" x1={x} y1="51" x2={x} y2="842" stroke="url(#hero-line-gradient)" />
+            ))}
+          </svg>
+        </div>
+        <div class="hero-content">
+          <p class="overline">[ голосовые и текстовые AI-агенты ]</p>
+          <h1>Обрабатывайте входящие обращения 24/7 без найма <em>дополнительных сотрудников</em></h1>
+          <p>AI-агент отвечает на звонки и сообщения, уточняет запрос, выполняет типовые действия и сохраняет данные в привычные CRM</p>
+          <div class="hero-actions">
+            <a class="button button--primary button--2xl" href="#demo">Записаться на демо</a>
+            <a class="button button--secondary button--2xl" href="tel:+74950856733">Позвонить AI-агенту</a>
+          </div>
+          <div class="integration-dots" aria-label="Интеграции: amoCRM, Битрикс24, YCLIENTS, МойСклад, Google">
+            <span class="integration-dot integration-dot--amo"><img src="/assets/integrations/amocrm.svg" alt="amoCRM" /></span>
+            <span class="integration-dot integration-dot--bitrix"><img src="/assets/integrations/bitrix24.svg" alt="Битрикс24" /></span>
+            <span class="integration-dot integration-dot--yclients"><img src="/assets/integrations/yclients.svg" alt="YCLIENTS" /></span>
+            <span class="integration-dot integration-dot--moysklad"><img src="/assets/integrations/moysklad.svg" alt="МойСклад" /></span>
+            <span class="integration-dot integration-dot--google"><img src="/assets/integrations/google.svg" alt="Google" /></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pain">
+      <div class="pain-inner shell">
+        <div class="pain-center">
+          <p class="overline">[ до подключения ]</p>
+          <h2 class="display-title">Узнаёте<br /><em>себя?</em></h2>
+        </div>
+        {painPoints.map((point, i) => <article class={`pain-note pain-note--${i + 1}`}><span>!</span><p>{point}</p></article>)}
+      </div>
+    </section>
+
+    <section class="examples section-band">
+      <div class="shell examples-inner">
+        <div class="examples-heading">
+          <p class="overline">[ в действии ]</p>
+          <h2 class="section-title section-title--on-light">Послушайте, как AI-агент<br />ведёт разговор</h2>
+          <p class="section-copy">AI-агент поддерживает естественный темп разговора, делает паузы, уточняет детали и реагирует на ответы клиента. Ниже — примеры реальных диалогов</p>
+        </div>
+
+        <div class="example-grid">
+          {examples.map((example) => (
+            <article class="example-card">
+              <div class="example-media"><img src="/assets/example-holographic.png" alt="" loading="lazy" decoding="async" /></div>
+              <div class="example-content">
+                <div class="example-copy"><h3>{example.title}</h3><p>{example.copy}</p></div>
+                <div class="audio-player">
+                  <audio preload="metadata" src={example.audioSrc}></audio>
+                  <button class="audio-button" type="button" aria-label="Воспроизвести запись">
+                    <svg class="audio-icon audio-icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4v16l13-8z"></path>
+                    </svg>
+                    <svg class="audio-icon audio-icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14M16 5v14"></path>
+                    </svg>
+                  </button>
+                  <small data-audio-current>0:00</small>
+                  <button class="audio-progress" type="button" aria-label="Перемотать запись"><i></i></button>
+                  <small data-audio-duration>{example.duration}</small>
+                </div>
+              </div>
+            </article>
+          ))}
+
+          <article class="example-card example-card--soon">
+            <div class="example-media"><img src="/assets/example-holographic.png" alt="" loading="lazy" decoding="async" /><span class="soon-tag">Скоро</span></div>
+            <div class="example-content">
+              <div class="example-copy"><h3>Переписка в соц.сетях: уточнение цены</h3><p>Клиент спрашивает о цене. AI-агент уточняет детали, отвечает на вопрос и помогает перейти к следующему шагу.</p></div>
+              <button class="button button--secondary button--lg soon-button" type="button" disabled>Открыть переписку</button>
+            </div>
+          </article>
+
+          <article class="example-card example-card--call heading-surface--dark">
+            <div class="example-media"><img src="/assets/example-holographic.png" alt="" loading="lazy" decoding="async" /></div>
+            <div class="example-content">
+              <div class="example-copy"><h3>Поговорите с AI-агентом сами</h3><p>Позвоните, задайте свой вопрос и оцените, как он ведёт диалог</p></div>
+              <a class="example-phone" href="tel:+74950856733">+7 (495) 085-67-33</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution shell">
+      <div class="solution-layout">
+        <div class="solution-heading"><p class="overline">[ решение ]</p><h2 class="section-title section-title--on-light">Что меняется<br />после подключения</h2></div>
+        <div class="benefit-list">
+          {benefits.map((benefit) => (
+            <article>
+              <span class="benefit-icon"><img src={`/assets/${benefit.icon}`} alt="" loading="lazy" decoding="async" /></span>
+              <div><h3>{benefit.title}</h3><p>{benefit.copy}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="call-marquee" aria-label="Позвонить AI-агенту">
+      <a class="marquee-track" href="tel:+74950856733">
+        {[0, 1, 2, 3].map(() => (
+          <span class="marquee-item">
+            <span class="marquee-icon" aria-hidden="true">
+              <svg class="tabler-icon tabler-icon-phone" viewBox="0 0 24 24">
+                <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+              </svg>
+            </span>
+            <span class="marquee-copy">
+              <span class="marquee-title">Попробуйте сами —<br />позвоните AI-агенту сейчас</span>
+              <small>нажмите на бегущую строку</small>
+            </span>
+          </span>
+        ))}
+      </a>
+      <VoiceOrb />
+    </section>
+
+    <section class="integration">
+      <div class="integration-inner">
+        <header class="integration-heading">
+          <p class="overline integration-overline">[ интеграции ]</p>
+          <h2 class="section-title section-title--on-light section-title--center">Бесшовное внедрение<br /><em>привычных сервисов</em></h2>
+          <p class="section-copy integration-subtitle">Подключается к&nbsp;CRM, телефонии и&nbsp;каналам сообщений, которые уже использует ваша команда</p>
+        </header>
+
+        <p class="integration-note">Если готовой интеграции нет, команда изучит систему и&nbsp;оценит возможность подключения</p>
+
+        <div class="integration-map" aria-label="Интеграции с amoCRM, Битрикс24, YCLIENTS, Google и МойСклад">
+          <svg class="integration-map__lines" viewBox="0 0 714 356" aria-hidden="true">
+            <defs>
+              <linearGradient id="integration-line-left" x1="79" y1="0" x2="357" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#eeecf6" />
+                <stop offset="1" stop-color="#bbb6ed" />
+              </linearGradient>
+              <linearGradient id="integration-line-right" x1="357" y1="0" x2="635" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#bbb6ed" />
+                <stop offset="1" stop-color="#eeecf6" />
+              </linearGradient>
+              <linearGradient id="integration-line-down" x1="357" y1="144" x2="357" y2="321" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#bbb6ed" />
+                <stop offset="1" stop-color="#eeecf6" />
+              </linearGradient>
+            </defs>
+            <path d="M93 66 H260 C267 66 273 68 279 73 L357 138" stroke="url(#integration-line-left)" />
+            <path d="M607 66 H454 C447 66 441 68 435 73 L357 138" stroke="url(#integration-line-right)" />
+            <path d="M36 230 H248 C257 230 264 229 272 227 L357 205" stroke="url(#integration-line-left)" />
+            <path d="M678 230 H466 C457 230 450 229 442 227 L357 205" stroke="url(#integration-line-right)" />
+            <path d="M357 144 V321" stroke="url(#integration-line-down)" />
+          </svg>
+
+          <span class="integration-node integration-node--ai">
+            <img src="/assets/integrations/ai-mop.svg" alt="AI МОП" loading="lazy" decoding="async" />
+          </span>
+          <span class="integration-node integration-node--amo">
+            <img src="/assets/integrations/amocrm.svg" alt="amoCRM" loading="lazy" decoding="async" />
+          </span>
+          <span class="integration-node integration-node--bitrix">
+            <img src="/assets/integrations/bitrix24.svg" alt="Битрикс24" loading="lazy" decoding="async" />
+          </span>
+          <span class="integration-node integration-node--yclients">
+            <img src="/assets/integrations/yclients.svg" alt="YCLIENTS" loading="lazy" decoding="async" />
+          </span>
+          <span class="integration-node integration-node--google">
+            <img src="/assets/integrations/google.svg" alt="Google" loading="lazy" decoding="async" />
+          </span>
+          <span class="integration-node integration-node--moysklad">
+            <img src="/assets/integrations/moysklad.svg" alt="МойСклад" loading="lazy" decoding="async" />
+          </span>
+        </div>
+
+        <a class="button button--primary button--2xl integration-cta" href="#demo">Подключить к своей CRM</a>
+      </div>
+    </section>
+
+    <section class="launch">
+      <div class="launch-inner shell">
+        <p class="overline">[ запуск ]</p>
+        <h2 class="section-title section-title--on-light">Простое подключение<br />в 4 этапа:</h2>
+        <div class="steps">
+          {steps.map(([title, copy], i) => <article><div class="step-content"><span>{i + 1}</span><h3>{title}</h3><p>{copy}</p></div></article>)}
+        </div>
+        <p class="launch-ending">Подключаем, обучаем,<br /><em>запускаем и сопровождаем</em></p>
+      </div>
+    </section>
+
+    <section class="cases shell">
+      <div class="center"><p class="overline">[ кейсы ]</p><h2 class="section-title section-title--on-light section-title--center">Результаты клиентов</h2></div>
+      <div class="case-list">
+        {cases.map((name) => (
+          <article class="case">
+            <div class="case-main">
+              <div class="case-title"><h3>{name}</h3><p class="overline">[ реактивировали старую базу из 13 800 контактов ]</p></div>
+              <div class="case-compare">
+                <section class="case-panel case-panel--before"><h4>До внедрения AI-агента</h4><div class="metrics">{beforeMetrics.map((metric) => <div class="metric"><strong>{metric.value}</strong><span>{metric.label}</span>{metric.note && <small>{metric.note}</small>}</div>)}</div></section>
+                <section class="case-panel case-panel--after"><h4>После внедрения AI-агента</h4><div class="metrics">{afterMetrics.map((metric) => <div class="metric"><strong>{metric.value}</strong><span>{metric.label}</span>{metric.note && <small>{metric.note}</small>}</div>)}</div></section>
+              </div>
+              <div class="case-actions"><a class="button button--primary button--2xl" href="#demo">Записаться на демо</a><a class="button button--secondary button--2xl" href="#">Подробнее про кейс</a></div>
+            </div>
+            <div class="case-media" aria-hidden="true"></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="control">
+      <div class="control-inner shell">
+        <div class="control-center">
+          <p class="overline">[ управление ]</p>
+          <h2 class="display-title">Всё под<br /><em>контролем</em></h2>
+          <p class="section-copy control-copy">Вы задаёте правила общения, определяете, когда подключать сотрудника, и видите историю каждого обращения</p>
+        </div>
+        {control.map(([title, copy], i) => <article class={`control-note control-note--${i + 1}`}><h3>{title}</h3><p>{copy}</p></article>)}
+      </div>
+    </section>
+
+    <section class="alternatives">
+      <div class="alternatives-panel heading-surface--dark">
+        <div class="alternatives-heading"><p class="overline overline--on-dark">[ альтернативы ]</p><h2 class="section-title section-title--on-dark">Почему AI-агент, а не…</h2></div>
+        <div class="alternatives-body">
+          <div class="alternative-visual" aria-hidden="true">
+            <svg class="alternative-orbit" viewBox="0 0 698 698" fill="none" focusable="false">
+              <g opacity="0.1">
+                <path opacity="0.2" d="M698 353.389C698 414.187 677.425 463.474 671.072 463.474C664.719 463.474 673.28 414.187 673.28 353.389C673.28 292.591 664.719 243.305 671.072 243.305C677.425 243.305 698 292.591 698 353.389Z" fill="#9B93EB" />
+                <path opacity="0.4" d="M648.216 353.389C648.216 473.664 622.019 571.165 610.847 571.165C599.674 571.165 604.329 473.664 604.329 353.389C604.329 233.115 599.674 135.613 610.847 135.613C622.019 135.613 648.216 233.115 648.216 353.389Z" fill="#9B93EB" />
+                <path opacity="0.6" d="M585.808 349.801C585.808 507.744 553.04 635.782 533.762 635.782C514.484 635.782 522.852 507.744 522.852 349.801C522.852 191.858 514.484 63.8203 533.762 63.8203C553.04 63.8203 585.808 191.858 585.808 349.801Z" fill="#9B93EB" />
+                <path opacity="0.8" d="M510.777 348.999C510.777 528.97 471.385 674.865 448.164 674.865C424.943 674.865 426.686 528.97 426.686 348.999C426.686 169.028 424.943 23.1328 448.164 23.1328C471.385 23.1328 510.777 169.028 510.777 348.999Z" fill="#9B93EB" />
+                <path d="M411.291 349C411.291 541.747 376.268 698 349.98 698C323.692 698 288.67 541.747 288.67 349C288.67 156.253 323.692 0 349.98 0C376.268 0 411.291 156.253 411.291 349Z" fill="#9B93EB" />
+                <path opacity="0.8" d="M187.223 349.003C187.223 528.974 226.615 674.869 249.836 674.869C273.057 674.869 271.314 528.974 271.314 349.003C271.314 169.032 273.057 23.1367 249.836 23.1367C226.615 23.1367 187.223 169.032 187.223 349.003Z" fill="#9B93EB" />
+                <path opacity="0.6" d="M112.18 349.809C112.18 507.751 144.947 635.789 164.225 635.789C183.503 635.789 175.135 507.751 175.135 349.809C175.135 191.866 183.503 63.8281 164.225 63.8281C144.947 63.8281 112.18 191.866 112.18 349.809Z" fill="#9B93EB" />
+                <path opacity="0.4" d="M49.7842 353.397C49.7842 473.671 75.9807 571.173 87.1532 571.173C98.3256 571.173 93.6711 473.671 93.6711 353.397C93.6711 233.123 98.3256 135.621 87.1532 135.621C75.9807 135.621 49.7842 233.123 49.7842 353.397Z" fill="#9B93EB" />
+                <path opacity="0.2" d="M0 353.393C0 414.191 20.5756 463.478 26.9286 463.478C33.2816 463.478 24.72 414.191 24.72 353.393C24.72 292.595 33.2816 243.309 26.9286 243.309C20.5756 243.309 0 292.595 0 353.393Z" fill="#9B93EB" />
+              </g>
+            </svg>
+          </div>
+          <div class="alternative-copy">
+            {alternatives.map((item) => <article><span class="alternative-icon"><img src={`/assets/${item.icon}`} alt="" loading="lazy" decoding="async" /></span><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}
+            <div class="alternative-actions"><a class="button button--primary button--2xl" href="#demo">Записаться на демо</a><a class="button button--secondary button--2xl" href="tel:+74950856733">Позвонить AI-агенту</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq shell">
+      <div class="faq-copy">
+        <p class="overline">[ faq ]</p>
+        <h2 class="section-title section-title--on-light">Ответим на ваши вопросы</h2>
+        <p class="section-copy">А также покажем, как устроена система изнутри, чтобы у вас было четкое понимание, как она работает и какую выгоду вы можете получить от её внедрения</p>
+      </div>
+      <div class="faq-list">
+        {faq.map(([question, answer], i) => (
+          <details open={i === 0}>
+            <summary>{question}<span aria-hidden="true"></span></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="demo" id="demo">
+      <div class="narrow center">
+        <div class="demo-copy">
+          <p class="overline">[ демонстрация за 30 минут ]</p>
+          <h2 class="section-title section-title--on-light section-title--center">Посмотрите, как AI-агент будет обрабатывать ваши входящие</h2>
+          <p class="section-copy">На демонстрации разберём ваш сценарий, покажем платформу и возможные интеграции. После встречи будет понятно, какие задачи можно передать AI-агенту и с чего начать запуск.</p>
+        </div>
+        <form class="demo-form" novalidate>
+          <div class="demo-fields">
+            <label class="field">
+              <span class="field__label">Имя*</span>
+              <input class="field__control" id="demo-name" name="name" type="text" autocomplete="name" inputmode="text" minlength="3" maxlength="80" placeholder="Введите имя" required aria-describedby="demo-name-error" data-name-input />
+              <span class="field__message" id="demo-name-error" aria-live="polite"></span>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон*</span>
+              <input class="field__control" id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" required aria-describedby="demo-phone-error" data-phone-mask />
+              <span class="field__message" id="demo-phone-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <div class="demo-submit">
+            <button class="button button--primary button--lg" type="submit">Записаться на демонстрацию</button>
+            <small>Отправляя форму, вы подтверждаете согласие с <a class="link-brand link-plain" href="/legal/privacy">Политикой конфиденциальности</a> и <a class="link-brand link-plain" href="/legal/consent">обработкой персональных данных.</a></small>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</SiteLayout>

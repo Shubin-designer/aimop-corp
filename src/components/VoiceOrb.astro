@@ -1,0 +1,15 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Позвонить AI-агенту' } = Astro.props;
+const [firstLine, secondLine] = label.split(' AI-');
+---
+
+<span class="voice-orb" data-voice-orb aria-hidden="true">
+  <canvas class="voice-orb__canvas"></canvas>
+  <span class="voice-orb__label">
+    {firstLine}<br />{secondLine ? `AI-${secondLine}` : ''}
+  </span>
+</span>

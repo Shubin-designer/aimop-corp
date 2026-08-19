@@ -1,0 +1,80 @@
+---
+import { footerGroups, legalLinks } from '../data/site-navigation';
+---
+
+<footer id="site-footer">
+  <div class="footer-panel">
+    <div class="footer-main">
+      <div class="footer-company">
+        <div class="footer-company-details">
+          <a class="footer-logo" href="/" aria-label="АИ МОП, на главную">
+            <img src="/assets/ai-mop-logo.svg" alt="АИ МОП" loading="lazy" decoding="async" />
+          </a>
+          <div class="footer-contact-info">
+            <a class="footer-phone" href="tel:+74951474303">+7 (495) 147-43-03</a>
+            <a class="footer-text-link link-neutral link-plain footer-email" href="mailto:Sales@ai-mop.ru">Sales@ai-mop.ru</a>
+            <a class="footer-text-link link-neutral link-plain footer-address" href="https://yandex.by/maps/-/CTcxFUlf" target="_blank" rel="noreferrer">115230, Россия, г. Москва,<br />ул. Нагатинская, д. 2, оф 22/3</a>
+          </div>
+          <div class="footer-registration"><span>ИНН 9724229465</span><span>ОГРН 1257700444726</span></div>
+        </div>
+
+        <div class="footer-certifications">
+          <button class="footer-certification footer-certification--action" type="button" data-certificate-open aria-haspopup="dialog" aria-controls="software-certificate-dialog">
+            <img src="/assets/footer-domestic-product.png" alt="" loading="lazy" decoding="async" />
+            <span><strong>Отечественный AI-продукт</strong><small>свидетельство о госрегистрации № 2025692816</small></span>
+          </button>
+          <div class="footer-certification">
+            <img src="/assets/footer-skolkovo.png" alt="" loading="lazy" decoding="async" />
+            <strong>Резидент Сколково</strong>
+          </div>
+        </div>
+      </div>
+
+      <nav class="footer-navigation" aria-label="Навигация в подвале">
+        {footerGroups.map((group) => (
+          <div class="footer-group">
+            {group.href
+              ? <a class="footer-group-title footer-group-title--link footer-text-link link-brand link-plain" href={group.href}>{group.title}</a>
+              : <span class="footer-group-title">{group.title}</span>}
+            {group.links.map((link) => (
+              <a
+                class="footer-text-link link-neutral link-plain"
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >{link.label}</a>
+            ))}
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ООО «АИ МОП»</span>
+      <nav class="footer-legal" aria-label="Юридическая информация">
+        {legalLinks.map((link) => (
+          <a class="footer-text-link link-neutral link-plain" href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="certificate-dialog" id="software-certificate-dialog" aria-labelledby="software-certificate-title" data-certificate-dialog>
+  <div class="certificate-dialog__panel">
+    <header class="certificate-dialog__header">
+      <div>
+        <p class="overline">[ свидетельство ]</p>
+        <h2 id="software-certificate-title">Государственная регистрация программы для ЭВМ</h2>
+      </div>
+      <button class="certificate-dialog__close" type="button" data-certificate-close aria-label="Закрыть свидетельство">×</button>
+    </header>
+    <iframe
+      class="certificate-dialog__frame"
+      title="Свидетельство о государственной регистрации программы AI МОП"
+      data-certificate-frame
+      data-src="/documents/software-registration-certificate.pdf#view=FitH&toolbar=0&navpanes=0"
+    ></iframe>
+    <p class="certificate-dialog__fallback">Если PDF не открылся, <a class="link-brand link-underline" href="/documents/software-registration-certificate.pdf" target="_blank" rel="noopener">посмотрите свидетельство в новой вкладке</a>.</p>
+  </div>
+</dialog>

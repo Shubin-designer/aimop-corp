@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light;
+
+  --color-white: #fff;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+  --color-gray-950: #111111;
+  --color-lilac-25: #fbfbfd;
+  --color-lilac-50: #f7f7fa;
+  --color-lilac-100: #eeecf6;
+  --color-lilac-200: #dbd8f1;
+  --color-lilac-300: #bbb6ed;
+  --color-lilac-400: #9b93eb;
+  --color-lilac-500: #8479e8;
+  --color-lilac-600: #6955e3;
+  --color-lilac-700: #4f35c8;
+  --color-lilac-800: #392991;
+  --color-lilac-900: #282068;
+  --color-lilac-950: #18153d;
+  --color-green-800: #1c543c;
+  --color-pink-800: #851d40;
+
+  --bg-default: var(--color-white);
+  --bg-subtle: var(--color-lilac-25);
+  --bg-muted: var(--color-lilac-50);
+  --bg-emphasized: var(--color-lilac-100);
+  --bg-page: var(--bg-subtle);
+  --bg-panel: var(--color-white);
+  --bg-accent: var(--color-lilac-600);
+  --text-default: var(--color-gray-900);
+  --text-muted: var(--color-gray-600);
+  --text-subtle: var(--color-gray-400);
+  --text-accent: var(--color-lilac-800);
+  --text-inverted: var(--color-gray-50);
+  --overline-on-light: var(--color-lilac-600);
+  --overline-on-dark: var(--color-lilac-300);
+  --heading-gradient-on-light: linear-gradient(180deg, var(--color-gray-950) 0%, var(--color-lilac-800) 100%);
+  --heading-gradient-on-dark: linear-gradient(180deg, var(--color-lilac-25) 0%, var(--color-lilac-300) 100%);
+  --border-default: var(--color-gray-200);
+  --border-brand: var(--color-lilac-300);
+
+  --field-bg: var(--color-white);
+  --field-text-label: var(--color-gray-900);
+  --field-text-value: var(--color-gray-900);
+  --field-text-placeholder: var(--color-gray-600);
+  --field-border-default: var(--color-gray-200);
+  --field-border-hover: var(--color-gray-300);
+  --field-border-active: var(--color-lilac-600);
+  --field-border-error: #dc2626;
+  --field-text-error: #dc2626;
+
+  --button-brand-primary-bg-default: var(--color-lilac-600);
+  --button-brand-primary-bg-hover: var(--color-lilac-700);
+  --button-brand-primary-bg-pressed: var(--color-lilac-800);
+  --button-brand-primary-fg: var(--color-lilac-50);
+  --button-brand-secondary-bg-default: var(--color-lilac-100);
+  --button-brand-secondary-bg-hover: var(--color-lilac-200);
+  --button-brand-secondary-bg-pressed: var(--color-lilac-300);
+  --button-brand-secondary-fg: var(--color-lilac-800);
+  --button-neutral-link-text-default: var(--color-gray-800);
+  --button-neutral-link-text-hover: var(--color-gray-800);
+  --button-neutral-link-text-pressed: var(--color-gray-800);
+  --button-neutral-link-decoration-default: var(--color-gray-800);
+  --button-neutral-link-decoration-semitransparent: rgb(39 39 42 / 20%);
+  --button-brand-link-text-default: var(--color-lilac-800);
+  --button-brand-link-text-hover: var(--color-lilac-800);
+  --button-brand-link-text-pressed: var(--color-lilac-800);
+  --button-brand-link-decoration-default: var(--color-lilac-800);
+  --button-brand-link-decoration-semitransparent: rgb(57 41 145 / 20%);
+
+  --selection-border-default: var(--color-gray-200);
+  --selection-border-hover: var(--color-gray-300);
+  --selection-border-active: var(--color-lilac-600);
+  --selection-bg-default: var(--color-lilac-100);
+  --selection-bg-active: var(--color-lilac-100);
+  --selection-thumb-default: var(--color-white);
+  --selection-thumb-active: var(--color-lilac-600);
+  --selection-fg-default: var(--color-gray-900);
+  --selection-fg-active: var(--color-lilac-600);
+  --selection-fg-muted: var(--color-gray-600);
+  --selection-fg-subtle: var(--color-gray-400);
+
+  --indicator-red-bg: #fee2e2;
+  --indicator-red-border: #fecaca;
+  --indicator-red-text: #83211e;
+  --indicator-orange-bg: #ffedd5;
+  --indicator-orange-border: #fed7aa;
+  --indicator-orange-text: #813017;
+  --indicator-green-bg: #d3fae2;
+  --indicator-green-border: #acf2ca;
+  --indicator-green-text: #1c543c;
+  --component-disabled-opacity: .4;
+
+  --font-display: "Martian Grotesk", Inter, sans-serif;
+  --font-sans: "Geist", Inter, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --motion-duration: 300ms;
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --page-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --section-space: clamp(5rem, 3.6rem + 7vw, 12rem);
+  --content-max: 116rem;
+
+  --display-size: clamp(3rem, 2.4rem + 3vw, 6rem);
+  --display-leading: clamp(3.25rem, 2.65rem + 3vw, 6.25rem);
+  --h1-size: clamp(2.5rem, 2.2rem + 1.5vw, 4rem);
+  --h1-leading: clamp(2.75rem, 2.45rem + 1.5vw, 4.25rem);
+  --h2-size: clamp(2rem, 1.8rem + 1vw, 3rem);
+  --h2-leading: clamp(2.25rem, 2.05rem + 1vw, 3.25rem);
+  --h3-size: clamp(1.75rem, 1.6rem + 0.75vw, 2.5rem);
+  --h3-leading: clamp(2rem, 1.85rem + 0.75vw, 2.75rem);
+  --body-xl-size: clamp(1.25rem, 1.2rem + 0.25vw, 1.5rem);
+  --body-xl-leading: clamp(1.75rem, 1.7rem + 0.25vw, 2rem);
+  --body-lg-size: clamp(1.125rem, 1.075rem + 0.25vw, 1.25rem);
+  --body-lg-leading: clamp(1.625rem, 1.575rem + 0.25vw, 1.75rem);
+  --body-md-size: 1rem;
+  --body-md-leading: 1.25rem;
+  --body-sm-size: 0.875rem;
+  --body-sm-leading: 1.125rem;
+}
+
+:root[data-theme="dark"] {
+  --field-bg: var(--color-gray-900);
+  --field-text-label: var(--color-gray-100);
+  --field-text-value: var(--color-gray-100);
+  --field-text-placeholder: var(--color-gray-500);
+  --field-border-default: var(--color-gray-700);
+  --field-border-hover: var(--color-gray-600);
+  --field-border-active: var(--color-lilac-500);
+
+  --button-neutral-link-text-default: var(--color-gray-500);
+  --button-neutral-link-text-hover: var(--color-gray-400);
+  --button-neutral-link-text-pressed: var(--color-gray-300);
+  --button-neutral-link-decoration-default: var(--color-gray-500);
+  --button-neutral-link-decoration-semitransparent: rgb(113 113 122 / 20%);
+  --button-brand-link-text-default: var(--color-lilac-500);
+  --button-brand-link-text-hover: var(--color-lilac-400);
+  --button-brand-link-text-pressed: var(--color-lilac-300);
+  --button-brand-link-decoration-default: var(--color-lilac-500);
+  --button-brand-link-decoration-semitransparent: rgb(132 121 232 / 20%);
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 1921px) {
+  html {
+    font-size: clamp(16px, calc(4px + 0.625vw), 28px);
+  }
+}

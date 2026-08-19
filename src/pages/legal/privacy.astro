@@ -1,0 +1,12 @@
+---
+import LegalDocumentPage from '../../components/LegalDocumentPage.astro';
+import privacyText from '../../data/legal/privacy.txt?raw';
+---
+
+<LegalDocumentPage
+  title="Политика обработки персональных данных"
+  description="Политика ООО «АИ МОП» в отношении обработки и защиты персональных данных."
+  overline="документы"
+  rawText={privacyText}
+  skipStartsWith="Политика общества с ограниченной ответственностью"
+/>
