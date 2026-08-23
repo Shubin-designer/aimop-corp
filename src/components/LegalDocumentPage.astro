@@ -31,12 +31,12 @@ const blocks = parseLegalDocument(rawText, { skipStartsWith, subheadingPattern, 
 ---
 
 <SiteLayout title={`${title} — АИ МОП`} description={description}>
-  <SiteHeader />
-  <main class="legal-page">
-    <header class="legal-hero">
+  <main class="incoming-page legal-page">
+    <SiteHeader />
+    <header class="legal-hero" id="top" data-header-hero>
       <div class="legal-shell">
         <p class="overline">[ {overline} ]</p>
-        <h1>{title}</h1>
+        <h1 class="page-title">{title}</h1>
         <p class="legal-hero__lead">{description}</p>
         {sourcePath && (
           <a class="button button--secondary button--lg legal-source-link" href={sourcePath} target="_blank" rel="noopener">Открыть оригинал PDF</a>

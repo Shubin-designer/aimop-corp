@@ -1,0 +1,24 @@
+---
+interface Props {
+  copy: string;
+  items: ReadonlyArray<readonly [title: string, copy: string]>;
+}
+
+const { copy, items } = Astro.props;
+---
+
+<section class="control">
+  <div class="control-inner shell">
+    <div class="control-center">
+      <p class="overline">[ управление ]</p>
+      <h2 class="display-title">Всё под<br /><em>контролем</em></h2>
+      <p class="section-copy control-copy">{copy}</p>
+    </div>
+    {items.map(([title, message], index) => (
+      <article class={`scroll-note control-note control-note--${index + 1}`}>
+        <h3>{title}</h3>
+        <p>{message}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -8,17 +8,58 @@ import { primaryNavigation } from '../data/site-navigation';
   </a>
   <nav id="primary-navigation" aria-label="Основная навигация">
     {primaryNavigation.map((item) => (
-      <a href={item.href}>
-        <span>{item.label}</span>
-        <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 18 18" width="18" height="18">
-          <path d="m5 7 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" />
-        </svg>
-      </a>
+      <div class={`nav-item nav-item--${item.key}`} data-nav-menu>
+        <button
+          class="nav-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls={`navigation-menu-${item.key}`}
+          aria-haspopup="true"
+          data-nav-menu-trigger
+        >
+          <span>{item.label}</span>
+          <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 18 18" width="18" height="18">
+            <path d="m5 7 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" />
+          </svg>
+        </button>
+
+        <div
+          class={`nav-menu nav-menu--${item.key}`}
+          id={`navigation-menu-${item.key}`}
+          aria-hidden="true"
+          data-nav-menu-panel
+        >
+          <div class="nav-menu__groups">
+            {item.menu.map((group, groupIndex) => (
+              <section class:list={[
+                'nav-menu__group',
+                `nav-menu__group--${item.key}-${groupIndex + 1}`,
+                { 'nav-menu__group--muted': group.tone === 'muted' },
+              ]}>
+                {group.label && <p class="nav-menu__label">{group.label}</p>}
+                <div class="nav-menu__links">
+                  {group.links.map((link) => (
+                    <a
+                      class="nav-menu__link"
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {link.icon && <img src={`/assets/navigation/${link.icon}.svg`} alt="" width="18" height="18" />}
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
     ))}
   </nav>
   <div class="header-actions">
     <a class="phone link-brand link-plain" href="tel:+74951474303">+7 (495) 147-43-03</a>
-    <a class="button button--primary button--xl login" href="/registration">Войти</a>
+    <a class="button button--primary button--sm login" href="/registration">Войти</a>
   </div>
   <button
     class="menu-toggle"

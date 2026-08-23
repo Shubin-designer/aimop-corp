@@ -1,0 +1,226 @@
+---
+import SiteLayout from '../src/layouts/SiteLayout.astro';
+import SiteHeader from '../src/components/SiteHeader.astro';
+import SiteFooter from '../src/components/SiteFooter.astro';
+import VoiceOrb from '../src/components/VoiceOrb.astro';
+import HeroIcon from '../src/components/HeroIcon.astro';
+import ActionExamplesSection from '../src/components/ActionExamplesSection.astro';
+import { createDefaultActionExamples } from '../src/data/action-examples';
+import HomeCommonSections from './HomeCommonSections.astro';
+import '../landing-Incoming-processing/incoming.css';
+import './home.css';
+
+const heroSignals = [
+  ['Передача сотруднику', 'Менеджер получил историю разговора и собранные данные'],
+  ['Клиент квалифицирован', 'Интерес подтверждён, следующий шаг согласован'],
+  ['Встреча назначена', 'Дата и время сохранены в календаре и CRM'],
+  ['CRM обновлена', 'Статус, транскрипт и результат разговора сохранены'],
+];
+
+const metrics = [
+  ['1 млн +', 'разговоров обработано'],
+  ['50 млн +', 'AI-агентов запущено'],
+  ['50+', 'звонков поддерживается одновременно'],
+  ['70%+', 'обращений обрабатываются AI-агентом самостоятельно'],
+  ['700 мс', 'средняя задержка ответа'],
+];
+
+const scenarios = [
+  ['Круглосуточная', 'обработка входящих обращений', 'AI-агент принимает звонки и сообщения, уточняет запрос, консультирует и выполняет следующий шаг по сценарию'],
+  ['Возвращение клиентов', 'из базы в диалог', 'AI-агент возобновляет общение, проверяет актуальность интереса и продолжает работу с готовыми вернуться к предложению'],
+  ['Первичный контакт', 'с новой аудиторией', 'AI-агент рассказывает о предложении, уточняет интерес и передаёт перспективные обращения в работу'],
+  ['Ответы на вопросы и выполнение', 'сервисных действий', 'AI-агент консультирует, предоставляет необходимую информацию и помогает решить типовую задачу'],
+];
+
+const actionExamples = createDefaultActionExamples();
+
+const platformSteps = [
+  ['Настройте агента', 'Настройте агента под задачу', 'Выберите голосовой или текстовый формат, задайте роль, стиль общения и правила работы с клиентами.'],
+  ['Соберите сценарий', 'Соберите сценарий будущего диалога', 'Выберите формат общения, задайте роль и стиль. Подключите необходимые навыки и базу знаний.'],
+  ['Проверьте', 'Проверьте логику до запуска', 'Пройдите сценарий в тестовой среде, оцените ответы и убедитесь, что переходы и действия работают правильно.'],
+  ['Запустите', 'Запустите первые разговоры', 'Подключите телефонию и каналы сообщений, выберите поток обращений и начните работу на ограниченном объёме.'],
+  ['Улучшайте', 'Улучшайте агента по данным диалогов', 'Анализируйте реальные разговоры, корректируйте сценарий и постепенно расширяйте долю автоматизированных обращений.'],
+];
+
+const platformStepIcons = ['adjustments-horizontal', 'sparkles', 'check-circle', 'play-circle', 'chart-bar'] as const;
+
+const capabilities = [
+  ['Гибкие сценарии', 'Настраивайте этапы разговора, переходы и действия в зависимости от ответов клиента'],
+  ['Действия по ходу разговора', 'Задавайте, какие данные агент должен уточнить, что выполнить на каждом этапе и когда передать диалог менеджеру'],
+  ['Многопоточная работа агентов', 'Запускайте несколько сценариев голосовых и текстовых агентов для обработки входящих, реактивации базы, холодного контакта и поддержки клиентов одновременно.'],
+  ['База знаний для агента', 'Добавляйте информацию о продуктах, услугах, ценах и правилах работы, которую агент использует во время разговора'],
+  ['Звонки, сообщения и интеграции', 'Подключайте телефонию, мессенджеры, CRM и внутренние системы компании через API и SIP'],
+  ['Тестирование и мониторинг', 'Проверяйте сценарии в тестовой среде, запускайте автоматические тесты и следите за диалогами в реальном времени'],
+  ['Командный доступ', 'Настраивайте роли и права доступа для сотрудников, работающих с платформой'],
+  ['Улучшение по данным диалогов', 'Анализируйте реальные разговоры и корректируйте сценарии. Для выполнения всё более сложных задач команда АИ МОП улучшает платформу и дообучает модели.'],
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://ai-mop.ru/#organization',
+    name: 'АИ МОП',
+    alternateName: 'AI МОП',
+    url: 'https://ai-mop.ru/',
+    sameAs: ['https://t.me/aimopru', 'https://max.ru/id9724229465_biz', 'https://vk.com/aimop', 'https://rutube.ru/channel/69585448/', 'https://vc.ru/id5911751'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://ai-mop.ru/#website',
+    url: 'https://ai-mop.ru/',
+    name: 'АИ МОП',
+    publisher: { '@id': 'https://ai-mop.ru/#organization' },
+    inLanguage: 'ru-RU',
+  },
+];
+---
+
+<SiteLayout
+  title="АИ МОП — голосовые и текстовые AI-агенты для продаж и поддержки"
+  description="AI-агенты принимают и совершают звонки, отвечают в мессенджерах, квалифицируют клиентов и сохраняют результаты в CRM."
+  structuredData={structuredData}
+>
+  <main class="incoming-page home-page">
+    <SiteHeader />
+
+    <section class="home-hero heading-surface--dark" id="top" data-header-hero>
+      <div class="home-hero__panel">
+        <div class="home-hero__fog" data-home-fog aria-hidden="true"></div>
+        <div class="home-hero__copy">
+          <p class="overline overline--on-dark">[ голосовые и текстовые AI-агенты ]</p>
+          <h1 class="page-title">AI-агенты для продаж и поддержки прямо в вашей CRM</h1>
+          <ul>
+            <li>принимает и совершает звонки</li>
+            <li>отвечает в мессенджерах</li>
+            <li>квалифицирует клиентов</li>
+            <li>результат разговора сохраняет в CRM</li>
+            <li>подключая сотрудника, передаёт ему собранные данные</li>
+          </ul>
+          <div class="action-group home-hero__actions">
+            <button class="button button--primary button--2xl" type="button" data-demo-open>Записаться на демо</button>
+            <a class="button button--secondary button--2xl" href="tel:+74950856733">Позвонить AI-агенту</a>
+          </div>
+        </div>
+        <div class="home-hero__visual" data-home-signals data-voice-orb-trigger>
+          <div class="home-orb home-hero__orb"><VoiceOrb showLabel={false} autoplay theme="dark" /></div>
+          {heroSignals.map(([title, copy], index) => (
+            <article class="home-signal" data-home-signal data-signal-index={index}>
+              <h3>{title}</h3><p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <div class="home-hero__trust" aria-label="Сертификация и статус компании">
+          <span><img src="/assets/footer-skolkovo.png" alt="" width="40" height="40" />Резидент Сколково</span>
+          <span><img src="/assets/footer-domestic-product.png" alt="" width="40" height="40" />В реестре отечественного ПО</span>
+          <span><img src="/assets/footer-domestic-product.png" alt="" width="40" height="40" />Соответствие требованиям ФЗ-152</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-metrics">
+      <div class="shell home-metrics__inner">
+        <h2 class="section-title section-title--on-light section-title--center">Ежедневные обращения. Измеримые результаты.</h2>
+        <div class="home-metrics__list">{metrics.map(([value, label]) => <article><strong>{value}</strong><span>{label}</span></article>)}</div>
+        <a class="button button--primary button--2xl" href="#examples">Посмотреть в действии</a>
+      </div>
+    </section>
+
+    <section class="home-scenarios" data-scenario-sequence>
+      <div class="home-scenarios__stage">
+        <div class="scenario-dial" data-scenario-dial aria-label="Сценарии AI-агентов">
+          <div class="scenario-dial__wheel" data-scenario-wheel>
+            {scenarios.map((_, index) => (
+              <button
+                type="button"
+                class:list={['scenario-dial__option', { 'is-active': index === 0 }]}
+                data-scenario-button
+                data-scenario-index={index}
+                aria-current={index === 0 ? 'true' : undefined}
+              >
+                <i aria-hidden="true"></i>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="scenario-copy">
+          {scenarios.map(([title, accent, copy], index) => (
+            <article
+              class:list={{ 'is-active': index === 0, 'is-visible': index === 0 }}
+              style={`--scenario-panel-opacity:${index === 0 ? 1 : 0}`}
+              data-scenario-panel
+              data-scenario-index={index}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+            >
+              <p class="overline">[ сценарии ]</p>
+              <h2 class="section-title section-title--on-light">{title}<br /><em>{accent}</em></h2>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <div class="scenario-visual" data-voice-orb-trigger>
+          <div class="home-orb scenario-orb"><VoiceOrb showLabel={false} autoplay /></div>
+        </div>
+      </div>
+    </section>
+
+    <ActionExamplesSection id="examples" items={actionExamples} />
+
+    <section class="home-platform" data-platform-tabs>
+      <div class="shell home-platform__inner">
+        <header class="home-platform__heading">
+          <p class="overline">[ платформа ]</p>
+          <h2 class="section-title section-title--on-light">От сценария до первых разговоров — <em>за несколько часов</em></h2>
+          <p class="section-copy">Весь путь от настройки логики до запуска и дальнейшего развития агента проходит в одном кабинете</p>
+        </header>
+        <div class="platform-experience">
+          <div class="platform-tabs" role="tablist" aria-label="Этапы запуска AI-агента">
+            {platformSteps.map(([label], index) => (
+              <button type="button" role="tab" id={'platform-tab-' + index} aria-controls={'platform-panel-' + index} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-platform-tab data-platform-index={index}><span>{label}</span></button>
+            ))}
+          </div>
+          <div class="platform-copy">
+            {platformSteps.map(([_, title, copy], index) => (
+              <article class:list={['platform-step', { 'is-active': index === 0 }]} role="tabpanel" id={'platform-panel-' + index} aria-labelledby={'platform-tab-' + index} aria-hidden={index === 0 ? 'false' : 'true'} data-platform-panel data-platform-index={index}>
+                <div class="platform-step__copy">
+                  <span class="platform-icon"><HeroIcon name={platformStepIcons[index]} /></span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+                <div class="platform-preview platform-preview--step" aria-hidden="true"><img src="/assets/platform-example.webp" alt="" width="1100" height="900" loading="lazy" decoding="async" /></div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="platform-preview platform-preview--shared" aria-hidden="true">
+          {platformSteps.map((_, index) => (
+            <img class:list={["platform-preview__image", { "is-active": index === 0 }]} src="/assets/platform-example.webp" alt="" width="1100" height="900" loading="lazy" decoding="async" data-platform-visual data-platform-index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="home-capabilities">
+      <div class="shell home-capabilities__inner">
+        <header>
+          <p class="overline">[ возможности ]</p>
+          <h2 class="section-title section-title--on-light">Одна платформа для всех<br /><em>AI-агентов</em></h2>
+          <p class="section-copy">Создавайте отдельных агентов для разных бизнес-процессов и запускайте несколько сценариев одновременно.</p>
+        </header>
+        <div class="capability-list">
+          {capabilities.map(([title, copy]) => (
+            <article><span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h4V3M17 17h-4v4M17 7h4v4M7 17H3v-4M8 12a4 4 0 1 0 8 0a4 4 0 0 0-8 0" /></svg></span><div><h3>{title}</h3><p>{copy}</p></div></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <HomeCommonSections />
+  </main>
+  <SiteFooter />
+  <script>
+    import '../src/scripts/home-page';
+  </script>
+</SiteLayout>

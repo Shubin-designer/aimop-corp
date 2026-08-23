@@ -3,6 +3,18 @@ export interface SiteLink {
   href: string;
   compact?: boolean;
   external?: boolean;
+  icon?: string;
+}
+
+export interface NavigationMenuGroup {
+  label?: string;
+  tone?: 'default' | 'muted';
+  links: SiteLink[];
+}
+
+export interface PrimaryNavigationItem extends SiteLink {
+  key: 'product' | 'solutions' | 'partners' | 'company';
+  menu: NavigationMenuGroup[];
 }
 
 export interface FooterGroup {
@@ -11,13 +23,106 @@ export interface FooterGroup {
   links: SiteLink[];
 }
 
-export const primaryNavigation: SiteLink[] = [
-  { label: 'Продукт', href: '/product' },
-  { label: 'Решения', href: '/solutions' },
-  { label: 'Отрасли', href: '/industries' },
-  { label: 'Кейсы', href: '/cases' },
-  { label: 'Партнёрам', href: '/for-partners' },
-  { label: 'Компания', href: '/company' },
+export const primaryNavigation: PrimaryNavigationItem[] = [
+  {
+    key: 'product',
+    label: 'Продукт',
+    href: '/product',
+    menu: [{
+      links: [
+        { label: 'Голосовые AI-агенты', href: '/product/voice-agents', icon: 'microphone' },
+        { label: 'Текстовые AI-агенты', href: '/product/text-agents', icon: 'message' },
+        { label: 'Интеграции', href: '/product/integrations', icon: 'sitemap' },
+        { label: 'Безопасность', href: '/product/security', icon: 'shield' },
+        { label: 'Стоимость', href: '/pricing', icon: 'currency-ruble' },
+      ],
+    }],
+  },
+  {
+    key: 'solutions',
+    label: 'Решения',
+    href: '/solutions',
+    menu: [
+      {
+        label: 'Применение',
+        links: [
+          { label: 'Обработка входящих', href: '/solutions/inbound', icon: 'phone-incoming' },
+          { label: 'Квалификация лидов', href: '/solutions/lead-qualification', icon: 'user-bolt' },
+          { label: 'Реактивация базы', href: '/solutions/reactivation', icon: 'sparkles' },
+          { label: 'Исходящие коммуникации', href: '/solutions/outbound', icon: 'phone-outgoing' },
+          { label: 'Клиентская поддержка', href: '/solutions/customer-support', icon: 'heart-handshake' },
+        ],
+      },
+      {
+        label: 'Отрасли',
+        tone: 'muted',
+        links: [
+          { label: 'Бьюти', href: '/industries/beauty', icon: 'perfume' },
+          { label: 'Логистика', href: '/industries/logistics', icon: 'box-seam' },
+          { label: 'Недвижимость', href: '/industries/real-estate', icon: 'building-skyscraper' },
+          { label: 'Ремонт', href: '/industries/repair', icon: 'tool' },
+          { label: 'Стоматология', href: '/industries/stomatology', icon: 'dental' },
+          { label: 'Строительство', href: '/industries/construction', icon: 'tools' },
+          { label: 'Онлайн-образование', href: '/industries/education', icon: 'school' },
+          { label: 'Фитнес и велнес', href: '/industries/fitness', icon: 'barbell' },
+          { label: 'Юридические услуги', href: '/industries/legal', icon: 'scale' },
+          { label: 'HR и рекрутинг', href: '/industries/hr', icon: 'users-group' },
+        ],
+      },
+      {
+        label: 'Кейсы',
+        tone: 'muted',
+        links: [
+          { label: 'Бьюти', href: '/cases/beauty', icon: 'perfume' },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'partners',
+    label: 'Партнёрам',
+    href: '/for-partners',
+    menu: [{
+      links: [
+        { label: 'Стать партнёром', href: '/for-partners/apply', icon: 'user-bolt' },
+        { label: 'Агентская программа', href: '/for-partners/agent-program', icon: 'user-plus' },
+        { label: 'Технологическое партнёрство', href: '/for-partners/technology-program', icon: 'user-star' },
+      ],
+    }],
+  },
+  {
+    key: 'company',
+    label: 'Компания',
+    href: '/company',
+    menu: [
+      {
+        label: 'Компания',
+        links: [
+          { label: 'О компании', href: '/company', icon: 'stack-2' },
+          { label: 'Карьера', href: '/company/careers', icon: 'trending-up' },
+          { label: 'Контакты', href: '/contacts', icon: 'phone' },
+          { label: 'Блог', href: '/blog', icon: 'book' },
+        ],
+      },
+      {
+        label: 'Поддержка',
+        tone: 'muted',
+        links: [
+          { label: 'Документация', href: '/docs', icon: 'file-text' },
+          { label: 'Центр помощи', href: '/help', icon: 'help' },
+        ],
+      },
+      {
+        label: 'Медиа',
+        tone: 'muted',
+        links: [
+          { label: 'VK', href: 'https://vk.com/aimop', icon: 'brand-vk', external: true },
+          { label: 'Max', href: 'https://max.ru/id9724229465_biz', icon: 'brand-max', external: true },
+          { label: 'Telegram', href: 'https://t.me/aimopru', icon: 'brand-telegram', external: true },
+        ],
+      },
+    ],
+  },
 ];
 
 export const footerGroups: FooterGroup[] = [
@@ -33,8 +138,7 @@ export const footerGroups: FooterGroup[] = [
     ],
   },
   {
-    title: 'Решения',
-    href: '/solutions',
+    title: 'Применение',
     links: [
       { label: 'Обработка входящих', href: '/solutions/inbound' },
       { label: 'Квалификация лидов', href: '/solutions/lead-qualification', compact: true },

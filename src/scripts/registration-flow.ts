@@ -4,7 +4,7 @@ const root = document.querySelector<HTMLElement>('[data-registration-page]');
 
 if (root) {
   const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-registration-step]'));
-  const desktopFogMedia = window.matchMedia('(min-width: 75rem)');
+  const desktopFogMedia = window.matchMedia('(min-width: 80rem)');
   const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
   const phonePattern = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
   const commonPasswords = new Set(['password', 'password123', 'qwerty123456', '123456789012', 'admin12345678']);

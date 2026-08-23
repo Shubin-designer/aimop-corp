@@ -1,0 +1,64 @@
+---
+import type { ActionExample, ActionExampleImage } from '../data/action-examples';
+
+interface Props {
+  items: readonly ActionExample[];
+  id?: string;
+}
+
+const { items, id } = Astro.props;
+const fallbackImage: Required<ActionExampleImage> = {
+  src: '/assets/example-holographic.png',
+  alt: '',
+  width: 888,
+  height: 508,
+};
+---
+
+<section class="examples section-band" id={id}>
+  <div class="shell examples-inner">
+    <div class="examples-heading">
+      <p class="overline">[ в действии ]</p>
+      <h2 class="section-title section-title--on-light">Послушайте, как AI-агент<br />ведёт разговор</h2>
+      <p class="section-copy">AI-агент поддерживает естественный темп разговора, делает паузы, уточняет детали и реагирует на ответы клиента. Ниже — примеры реальных диалогов</p>
+    </div>
+
+    <div class="example-grid">
+      {items.map((item) => {
+        const image = { ...fallbackImage, ...item.image };
+        return (
+          <article class:list={['example-card', { 'example-card--soon': item.kind === 'text', 'example-card--call': item.kind === 'call', 'heading-surface--dark': item.kind === 'call' }]}>
+            <div class="example-media">
+              <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+              {item.kind === 'text' && item.badge && <span class="soon-tag">{item.badge}</span>}
+            </div>
+            <div class="example-content">
+              <div class="example-copy"><h3>{item.title}</h3><p>{item.copy}</p></div>
+
+              {item.kind === 'audio' && (
+                <div class="audio-player">
+                  <audio preload="metadata" src={item.audioSrc}></audio>
+                  <button class="audio-button" type="button" aria-label={`Воспроизвести запись: ${item.title}`}>
+                    <svg class="audio-icon audio-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+                    <svg class="audio-icon audio-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg>
+                  </button>
+                  <small data-audio-current>0:00</small>
+                  <button class="audio-progress" type="button" aria-label={`Перемотать запись: ${item.title}`}><i></i></button>
+                  <small data-audio-duration>{item.duration}</small>
+                </div>
+              )}
+
+              {item.kind === 'text' && (
+                item.actionHref && !item.actionDisabled
+                  ? <a class="button button--secondary button--lg soon-button" href={item.actionHref}>{item.actionLabel}</a>
+                  : <button class="button button--secondary button--lg soon-button" type="button" disabled={item.actionDisabled}>{item.actionLabel}</button>
+              )}
+
+              {item.kind === 'call' && <a class="example-phone" href={item.phoneHref}>{item.phoneLabel}</a>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import DemoModal from '../components/DemoModal.astro';
 interface Props {
   title: string;
   description: string;
@@ -39,6 +40,7 @@ const serializedStructuredData = structuredData
   </head>
   <body>
     <slot />
+    <DemoModal />
     <script>
       import '../scripts/site-ui';
     </script>

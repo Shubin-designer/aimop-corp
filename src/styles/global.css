@@ -43,7 +43,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { width: 100%; max-width: none; overflow-x: clip; overflow-y: auto; scroll-behavior: auto; scrollbar-color: var(--color-gray-300) transparent; scrollbar-width: thin; background: var(--bg-page); font-synthesis: none; }
-body { width: 100vw; max-width: none; margin: 0; min-width: 320px; overflow-x: clip; background: var(--bg-subtle); color: var(--text-default); font-family: var(--font-sans); font-size: var(--body-md-size); line-height: var(--body-md-leading); text-rendering: optimizeLegibility; }
+body { width: 100%; max-width: 100%; margin: 0; min-width: 320px; overflow-x: clip; background: var(--bg-subtle); color: var(--text-default); font-family: var(--font-sans); font-size: var(--body-md-size); line-height: var(--body-md-leading); text-rendering: optimizeLegibility; }
+main,
+footer { width: 100%; max-width: 100%; }
 @supports (overflow-y: overlay) {
   html { overflow-y: overlay; }
 }
@@ -95,22 +97,29 @@ p, li { text-wrap: pretty; }
 }
 
 .shell { width: min(100%, calc(var(--content-max) + 2 * var(--page-gutter))); margin-inline: auto; padding-inline: var(--page-gutter); }
-.overline { color: var(--overline-on-light); font-family: var(--font-display); font-size: 16px; font-weight: 400; line-height: 20px; opacity: 1; -webkit-text-fill-color: currentColor; }
+.overline { color: var(--overline-on-light); font-family: var(--font-display); font-size: var(--type-overline-size); font-weight: 400; line-height: var(--type-overline-leading); opacity: 1; -webkit-text-fill-color: currentColor; }
 .overline--on-dark { color: var(--overline-on-dark); }
-.section-title { font-family: var(--font-display); font-size: 48px; font-weight: 400; letter-spacing: -1.2px; line-height: 52px; }
+.page-title { font-family: var(--font-display); font-size: var(--type-page-title-size); font-weight: 400; letter-spacing: -.025em; line-height: var(--type-page-title-leading); }
+.section-title { font-family: var(--font-display); font-size: var(--type-section-title-size); font-weight: 400; letter-spacing: -.025em; line-height: var(--type-section-title-leading); }
+.display-title { font-family: var(--font-display); font-size: var(--type-display-title-size); font-weight: 400; letter-spacing: -.03em; line-height: var(--type-display-title-leading); }
 .section-title em { font-style: normal; }
 .section-title--center { text-align: center; }
 .section-title--on-light { --heading-gradient: var(--heading-gradient-on-light); }
 .section-title--on-dark { --heading-gradient: var(--heading-gradient-on-dark); }
-.section-copy { max-width: 52rem; color: var(--text-muted); font-size: 16px; line-height: 20px; }
+.section-copy { width: min(100%, var(--site-reading-width)); max-width: var(--site-reading-width); color: var(--text-muted); font-size: var(--type-section-copy-size); line-height: var(--type-section-copy-leading); }
 
-.button { display: inline-flex; min-width: 9rem; height: 3.5rem; align-items: center; justify-content: center; gap: .75rem; border: 0; border-radius: var(--radius-md); padding-inline: 1.5rem; cursor: pointer; font-size: 1.25rem; font-weight: 500; letter-spacing: -.00625rem; line-height: 1.5rem; text-align: center; transition: background-color var(--motion-duration) var(--motion-ease-out), box-shadow var(--motion-duration) var(--motion-ease-out), color var(--motion-duration) var(--motion-ease-out), opacity var(--motion-duration) var(--motion-ease-out); }
+/* Shared title stack: regular section headings use the compact Figma rhythm.
+   Hero and other display compositions opt into title/padding-lg separately. */
+.overline + .section-title,
+.section-title + .section-copy { margin-top: var(--site-title-padding-sm); }
+
+.button { display: inline-flex; min-width: 9rem; height: 3.5rem; align-items: center; justify-content: center; gap: .75rem; border: 0; border-radius: var(--radius-md); padding-inline: 1.5rem; cursor: pointer; font-size: 1.25rem; font-weight: 500; letter-spacing: -.00625rem; line-height: 1.5rem; text-align: center; white-space: nowrap; transition: background-color var(--motion-duration) var(--motion-ease-out), box-shadow var(--motion-duration) var(--motion-ease-out), color var(--motion-duration) var(--motion-ease-out), opacity var(--motion-duration) var(--motion-ease-out); }
 .button--2xl { min-width: 9rem; height: 3.5rem; gap: .75rem; padding-inline: 1.5rem; font-size: 1.25rem; line-height: 1.5rem; }
 .button--xl { min-width: 8rem; height: 3rem; gap: .625rem; padding-inline: 1.25rem; font-size: 1rem; letter-spacing: 0; line-height: 1.25rem; }
 .button--lg { min-width: 7rem; height: 2.75rem; gap: .625rem; padding-inline: 1rem; font-size: 1rem; letter-spacing: 0; line-height: 1.25rem; }
 .button--md { min-width: 6rem; height: 2.5rem; gap: .5rem; padding-inline: 1rem; font-size: .875rem; letter-spacing: 0; line-height: 1.125rem; }
 .button--sm { min-width: 5rem; height: 2.25rem; gap: .5rem; padding-inline: .875rem; font-size: .875rem; letter-spacing: 0; line-height: 1.125rem; }
-.button:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-lilac-600), transparent 55%); outline-offset: 3px; }
+.button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .button--primary { background: var(--button-brand-primary-bg-default); color: var(--button-brand-primary-fg); }
 .button--primary:hover { background: var(--button-brand-primary-bg-hover); }
 .button--primary:active { background: var(--button-brand-primary-bg-pressed); }
@@ -119,6 +128,21 @@ p, li { text-wrap: pretty; }
 .button--secondary:active { background: var(--button-brand-secondary-bg-pressed); }
 .button:disabled,
 .button[aria-disabled="true"] { cursor: not-allowed; opacity: var(--component-disabled-opacity); pointer-events: none; }
+
+/* One intrinsic layout for every group of CTA buttons. Buttons keep their
+   content width and the container wraps whole controls only when required. */
+.action-group {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--site-element-padding-md);
+}
+.action-group > .button {
+  width: auto;
+  max-width: 100%;
+  flex: 0 0 auto;
+}
 
 .link-brand {
   --link-text-default: var(--button-brand-link-text-default);
@@ -209,10 +233,15 @@ p, li { text-wrap: pretty; }
   -webkit-text-fill-color: var(--field-text-placeholder);
 }
 .field__control:hover:not(:disabled):not(:focus) { border-color: var(--field-border-hover); }
-.field__control:focus,
-.field__control:focus-visible {
+.field__control:focus {
   border-color: var(--field-border-active);
   outline: 0;
+  box-shadow: none;
+}
+.field__control:focus-visible {
+  border-color: var(--field-border-active);
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
   box-shadow: none;
 }
 .field__control:user-invalid { border-color: var(--field-border-error); }
@@ -234,8 +263,22 @@ p, li { text-wrap: pretty; }
 .field--invalid .field__control:focus,
 .field--invalid .field__control:focus-visible { border-color: var(--field-border-error); }
 
-@media (max-width: 47.99rem) {
-  .button { width: 100%; }
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  .button--2xl { height: 3rem; padding-inline: 1.25rem; font-size: 1rem; line-height: 1.25rem; }
+}
+
+@media (min-width: 80rem) and (max-width: 89.999rem) {
+  .button--2xl {
+    height: clamp(3rem, calc(-1rem + 5vw), 3.5rem);
+    padding-inline: clamp(1.25rem, calc(-.75rem + 2.5vw), 1.5rem);
+    font-size: clamp(1rem, calc(-1rem + 2.5vw), 1.25rem);
+    line-height: clamp(1.25rem, calc(-.75rem + 2.5vw), 1.5rem);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .button--2xl { height: 2.75rem; padding-inline: 1rem; font-size: 1rem; line-height: 1.25rem; }
+  .button { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -245,4 +288,18 @@ p, li { text-wrap: pretty; }
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* UI kit: one focus treatment for every keyboard-focusable control. */
+:where(
+  a,
+  button,
+  input:not([type="hidden"]),
+  textarea,
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+  outline-offset: var(--focus-ring-offset) !important;
 }

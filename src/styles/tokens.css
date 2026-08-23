@@ -46,6 +46,9 @@
   --heading-gradient-on-dark: linear-gradient(180deg, var(--color-lilac-25) 0%, var(--color-lilac-300) 100%);
   --border-default: var(--color-gray-200);
   --border-brand: var(--color-lilac-300);
+  --focus-ring: var(--color-lilac-400);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
 
   --field-bg: var(--color-white);
   --field-text-label: var(--color-gray-900);
@@ -65,16 +68,16 @@
   --button-brand-secondary-bg-hover: var(--color-lilac-200);
   --button-brand-secondary-bg-pressed: var(--color-lilac-300);
   --button-brand-secondary-fg: var(--color-lilac-800);
-  --button-neutral-link-text-default: var(--color-gray-800);
-  --button-neutral-link-text-hover: var(--color-gray-800);
+  --button-neutral-link-text-default: var(--color-gray-600);
+  --button-neutral-link-text-hover: var(--color-gray-700);
   --button-neutral-link-text-pressed: var(--color-gray-800);
-  --button-neutral-link-decoration-default: var(--color-gray-800);
-  --button-neutral-link-decoration-semitransparent: rgb(39 39 42 / 20%);
-  --button-brand-link-text-default: var(--color-lilac-800);
-  --button-brand-link-text-hover: var(--color-lilac-800);
+  --button-neutral-link-decoration-default: var(--color-gray-600);
+  --button-neutral-link-decoration-semitransparent: rgb(82 82 91 / 20%);
+  --button-brand-link-text-default: var(--color-lilac-600);
+  --button-brand-link-text-hover: var(--color-lilac-700);
   --button-brand-link-text-pressed: var(--color-lilac-800);
-  --button-brand-link-decoration-default: var(--color-lilac-800);
-  --button-brand-link-decoration-semitransparent: rgb(57 41 145 / 20%);
+  --button-brand-link-decoration-default: var(--color-lilac-600);
+  --button-brand-link-decoration-semitransparent: rgb(105 85 227 / 20%);
 
   --selection-border-default: var(--color-gray-200);
   --selection-border-hover: var(--color-gray-300);
@@ -87,6 +90,12 @@
   --selection-fg-active: var(--color-lilac-600);
   --selection-fg-muted: var(--color-gray-600);
   --selection-fg-subtle: var(--color-gray-400);
+
+  /* Shared readable measures. Body copy must not grow with the layout
+     container: 750 px is the site-wide ceiling, while forms follow the
+     700 px Figma column. */
+  --site-reading-width: 46.875rem;
+  --site-form-width: 43.75rem;
 
   --indicator-red-bg: #fee2e2;
   --indicator-red-border: #fecaca;
@@ -110,9 +119,54 @@
   --motion-duration: 300ms;
   --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
 
-  --page-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --section-space: clamp(5rem, 3.6rem + 7vw, 12rem);
+  --page-gutter: var(--site-container-padding-xs);
   --content-max: 116rem;
+
+  /*
+   * Responsive contract
+   * Mobile:          320–767
+   * Compact tablet:  768–1023
+   * Wide tablet:     1024–1279
+   * Compact desktop: 1280–1439 (fluid bridge from Tablet to Desktop)
+   * Desktop:         1440–1919
+   * Wide:            1920+
+   *
+   * Figma provides Mobile, Tablet and Desktop modes. Compact desktop
+   * interpolates between the latter two instead of introducing a fourth,
+   * unrelated set of values.
+   */
+
+  /* size/site-tokens — Desktop (1440–1919). */
+  --site-width-min: 90rem;
+  --site-width-max: 120rem;
+  --site-icon-sm: 1.5rem;
+  --site-icon-md: 2.25rem;
+  --site-icon-lg: 3rem;
+  --site-icon-padding-sm: .5rem;
+  --site-icon-padding-md: 1rem;
+  --site-icon-padding-lg: 2.25rem;
+  --site-title-padding-sm: .75rem;
+  --site-title-padding-lg: 1.75rem;
+  --site-element-padding-xs: .25rem;
+  --site-element-padding-sm: .5rem;
+  --site-element-padding-md: .75rem;
+  --site-element-padding-lg: 1rem;
+  --site-element-padding-xl: 1.25rem;
+  --site-component-padding-xs: 1rem;
+  --site-component-padding-sm: 1.25rem;
+  --site-component-padding-md: 2rem;
+  --site-component-padding-lg: 3rem;
+  --site-component-padding-xl: 4rem;
+  --site-block-padding-xs: 1.25rem;
+  --site-block-padding-sm: 2rem;
+  --site-block-padding-md: 2.5rem;
+  --site-block-padding-lg: 4rem;
+  --site-block-padding-xl: 5rem;
+  --site-container-padding-xs: 2rem;
+  --site-container-padding-sm: 2.5rem;
+  --site-container-padding-md: .75rem;
+  --site-container-padding-lg: 1rem;
+  --site-container-padding-xl: 9rem;
 
   --display-size: clamp(3rem, 2.4rem + 3vw, 6rem);
   --display-leading: clamp(3.25rem, 2.65rem + 3vw, 6.25rem);
@@ -120,8 +174,8 @@
   --h1-leading: clamp(2.75rem, 2.45rem + 1.5vw, 4.25rem);
   --h2-size: clamp(2rem, 1.8rem + 1vw, 3rem);
   --h2-leading: clamp(2.25rem, 2.05rem + 1vw, 3.25rem);
-  --h3-size: clamp(1.75rem, 1.6rem + 0.75vw, 2.5rem);
-  --h3-leading: clamp(2rem, 1.85rem + 0.75vw, 2.75rem);
+  --h3-size: clamp(1.5rem, calc(.9rem + 2.291vw), 2.5rem);
+  --h3-leading: clamp(1.75rem, calc(1.15rem + 2.291vw), 2.75rem);
   --body-xl-size: clamp(1.25rem, 1.2rem + 0.25vw, 1.5rem);
   --body-xl-leading: clamp(1.75rem, 1.7rem + 0.25vw, 2rem);
   --body-lg-size: clamp(1.125rem, 1.075rem + 0.25vw, 1.25rem);
@@ -130,6 +184,178 @@
   --body-md-leading: 1.25rem;
   --body-sm-size: 0.875rem;
   --body-sm-leading: 1.125rem;
+
+  /* Canonical marketing typography. Components consume these roles instead
+     of redefining type sizes locally. Theme modifiers may only change color. */
+  --type-overline-size: 1rem;
+  --type-overline-leading: 1.25rem;
+  --type-page-title-size: clamp(3rem, 3.3333vw, 4rem);
+  --type-page-title-leading: clamp(3.25rem, 3.5417vw, 4.25rem);
+  --type-section-title-size: 3rem;
+  --type-section-title-leading: 3.25rem;
+  --type-section-copy-size: 1rem;
+  --type-section-copy-leading: 1.25rem;
+  --type-display-title-size: 6rem;
+  --type-display-title-leading: 5.875rem;
+}
+
+/* Canonical responsive contract for the site.
+   320–479   — compact mobile
+   480–767   — wide mobile
+   768–1023  — tablet
+   1024–1279 — wide tablet
+   1280–1439 — compact desktop
+   1440–1919 — desktop
+   1920+     — wide desktop
+
+   Adjacent Figma ranges share their boundary value. CSS rules use a
+   non-overlapping equivalent when a component changes composition there. */
+
+/* size/site-tokens — Compact desktop (1280–1439). */
+@media (min-width: 80rem) and (max-width: 89.999rem) {
+  :root {
+    --site-width-min: 80rem;
+    --site-width-max: 90rem;
+    --site-icon-sm: clamp(1.25rem, calc(-.75rem + 2.5vw), 1.5rem);
+    --site-icon-md: clamp(1.25rem, calc(-6.75rem + 10vw), 2.25rem);
+    --site-icon-lg: clamp(1.25rem, calc(-12.75rem + 17.5vw), 3rem);
+    --site-icon-padding-sm: clamp(.5rem, calc(-5.5rem + 7.5vw), 1.25rem);
+    --site-icon-padding-md: clamp(1rem, calc(-1rem + 2.5vw), 1.25rem);
+    --site-icon-padding-lg: clamp(1.25rem, calc(-6.75rem + 10vw), 2.25rem);
+    --site-title-padding-sm: .75rem;
+    --site-title-padding-lg: clamp(1.25rem, calc(-2.75rem + 5vw), 1.75rem);
+    --site-element-padding-xs: .25rem;
+    --site-element-padding-sm: .5rem;
+    --site-element-padding-md: .75rem;
+    --site-element-padding-lg: clamp(.75rem, calc(-1.25rem + 2.5vw), 1rem);
+    --site-element-padding-xl: clamp(1rem, calc(-1rem + 2.5vw), 1.25rem);
+    --site-component-padding-xs: 1rem;
+    --site-component-padding-sm: 1.25rem;
+    --site-component-padding-md: clamp(1.75rem, calc(-.25rem + 2.5vw), 2rem);
+    --site-component-padding-lg: clamp(2rem, calc(-6rem + 10vw), 3rem);
+    --site-component-padding-xl: clamp(3rem, calc(-5rem + 10vw), 4rem);
+    --site-block-padding-xs: 1.25rem;
+    --site-block-padding-sm: clamp(1.5rem, calc(-2.5rem + 5vw), 2rem);
+    --site-block-padding-md: clamp(1.75rem, calc(-4.25rem + 7.5vw), 2.5rem);
+    --site-block-padding-lg: clamp(2rem, calc(-14rem + 20vw), 4rem);
+    --site-block-padding-xl: clamp(2.5rem, calc(-17.5rem + 25vw), 5rem);
+    --site-container-padding-xs: clamp(1.25rem, calc(-4.75rem + 7.5vw), 2rem);
+    --site-container-padding-sm: clamp(1.25rem, calc(-8.75rem + 12.5vw), 2.5rem);
+    --site-container-padding-md: clamp(.75rem, calc(5.25rem - 5vw), 1.25rem);
+    --site-container-padding-lg: clamp(1rem, calc(3.25rem - 2.5vw), 1.25rem);
+    --site-container-padding-xl: clamp(5rem, calc(-27rem + 40vw), 9rem);
+    --type-overline-size: clamp(1rem, calc(3.25rem - 2.5vw), 1.25rem);
+    --type-overline-leading: clamp(1.25rem, calc(3.5rem - 2.5vw), 1.5rem);
+    --type-section-title-size: clamp(2.5rem, calc(-1.5rem + 5vw), 3rem);
+    --type-section-title-leading: clamp(2.75rem, calc(-1.25rem + 5vw), 3.25rem);
+    --type-section-copy-size: clamp(1rem, calc(3.25rem - 2.5vw), 1.25rem);
+    --type-section-copy-leading: clamp(1.25rem, calc(3.5rem - 2.5vw), 1.5rem);
+    --type-display-title-size: clamp(4rem, calc(-12rem + 20vw), 6rem);
+    --type-display-title-leading: clamp(4.25rem, calc(-8.75rem + 16.25vw), 5.875rem);
+  }
+}
+
+/* size/site-tokens — Tablet and wide tablet (768–1279).
+   The layout contract has two structural checkpoints inside this mode:
+   compact tablet 768–1023 and wide tablet 1024–1279. They intentionally
+   share spacing tokens; individual components may change composition at
+   1024 without introducing one-off pixel breakpoints. */
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  :root {
+    --site-width-min: 48rem;
+    --site-width-max: 80rem;
+    --site-icon-sm: 1.25rem;
+    --site-icon-md: 1.25rem;
+    --site-icon-lg: 1.25rem;
+    --site-icon-padding-sm: 1.25rem;
+    --site-icon-padding-md: 1.25rem;
+    --site-icon-padding-lg: 1.25rem;
+    --site-title-padding-sm: .75rem;
+    --site-title-padding-lg: 1.25rem;
+    --site-element-padding-xs: .25rem;
+    --site-element-padding-sm: .5rem;
+    --site-element-padding-md: .75rem;
+    --site-element-padding-lg: .75rem;
+    --site-element-padding-xl: 1rem;
+    --site-component-padding-xs: 1rem;
+    --site-component-padding-sm: 1.25rem;
+    --site-component-padding-md: 1.75rem;
+    --site-component-padding-lg: 2rem;
+    --site-component-padding-xl: 3rem;
+    --site-block-padding-xs: 1.25rem;
+    --site-block-padding-sm: 1.5rem;
+    --site-block-padding-md: 1.75rem;
+    --site-block-padding-lg: 2rem;
+    --site-block-padding-xl: 2.5rem;
+    --site-container-padding-xs: 1.25rem;
+    --site-container-padding-sm: 1.25rem;
+    --site-container-padding-md: 1.25rem;
+    --site-container-padding-lg: 1.25rem;
+    --site-container-padding-xl: 5rem;
+    --type-overline-size: 1.25rem;
+    --type-overline-leading: 1.5rem;
+    --type-page-title-size: 3rem;
+    --type-page-title-leading: 3.25rem;
+    --type-section-title-size: 2.5rem;
+    --type-section-title-leading: 2.75rem;
+    --type-section-copy-size: 1.25rem;
+    --type-section-copy-leading: 1.5rem;
+    --type-display-title-size: 4rem;
+    --type-display-title-leading: 4.25rem;
+  }
+}
+
+/* size/site-tokens — Mobile (320–767). */
+@media (max-width: 47.999rem) {
+  :root {
+    --site-width-min: 20rem;
+    --site-width-max: 48rem;
+    --site-icon-sm: 1rem;
+    --site-icon-md: 1rem;
+    --site-icon-lg: 1rem;
+    --site-icon-padding-sm: 1rem;
+    --site-icon-padding-md: 1rem;
+    --site-icon-padding-lg: 1rem;
+    --site-title-padding-sm: .75rem;
+    --site-title-padding-lg: 1rem;
+    --site-element-padding-xs: .25rem;
+    --site-element-padding-sm: .5rem;
+    --site-element-padding-md: .5rem;
+    --site-element-padding-lg: .5rem;
+    --site-element-padding-xl: .75rem;
+    --site-component-padding-xs: .75rem;
+    --site-component-padding-sm: 1rem;
+    --site-component-padding-md: 1.5rem;
+    --site-component-padding-lg: 1.75rem;
+    --site-component-padding-xl: 2.5rem;
+    --site-block-padding-xs: 1rem;
+    --site-block-padding-sm: 1.25rem;
+    --site-block-padding-md: 1.5rem;
+    --site-block-padding-lg: 1.75rem;
+    --site-block-padding-xl: 2rem;
+    --site-container-padding-xs: 1rem;
+    --site-container-padding-sm: 1rem;
+    --site-container-padding-md: 1rem;
+    --site-container-padding-lg: 1rem;
+    --site-container-padding-xl: 4rem;
+    --type-overline-size: clamp(.875rem, calc(.517rem + 1.527vw), 1.25rem);
+    --type-overline-leading: clamp(1.125rem, calc(.767rem + 1.527vw), 1.5rem);
+    --type-page-title-size: clamp(1.75rem, min(6.35vw, 4.8svh), 3rem);
+    --type-page-title-leading: clamp(2rem, min(6.85vw, 5.2svh), 3.25rem);
+    --type-section-title-size: clamp(1.75rem, calc(1.034rem + 3.053vw), 2.5rem);
+    --type-section-title-leading: clamp(2rem, calc(1.284rem + 3.053vw), 2.75rem);
+    --type-section-copy-size: 1.25rem;
+    --type-section-copy-leading: 1.5rem;
+    --type-display-title-size: clamp(2.5rem, calc(1.069rem + 6.107vw), 4rem);
+    --type-display-title-leading: clamp(2.75rem, calc(1.319rem + 6.107vw), 4.25rem);
+  }
+}
+
+@media (min-width: 120rem) {
+  :root {
+    --type-page-title-size: 4rem;
+    --type-page-title-leading: 4.25rem;
+  }
 }
 
 :root[data-theme="dark"] {
@@ -157,7 +383,14 @@ html {
   font-size: 16px;
 }
 
-@media (min-width: 1921px) {
+/* Wide mode keeps the 1920 layout proportions and scales them gradually.
+   At exactly 1920 px the root remains 16 px, so there is no breakpoint jump. */
+@media (min-width: 120rem) {
+  :root {
+    --site-width-min: 120rem;
+    --site-width-max: 240rem;
+  }
+
   html {
     font-size: clamp(16px, calc(4px + 0.625vw), 28px);
   }

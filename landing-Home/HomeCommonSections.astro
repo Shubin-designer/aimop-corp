@@ -1,0 +1,37 @@
+---
+import DemoSection from '../src/components/DemoSection.astro';
+import FaqSection from '../src/components/FaqSection.astro';
+import AlternativesSection from '../src/components/AlternativesSection.astro';
+import ControlSection from '../src/components/ControlSection.astro';
+import CallMarqueeSection from '../src/components/CallMarqueeSection.astro';
+import LaunchSection from '../src/components/LaunchSection.astro';
+import IntegrationSection from '../src/components/IntegrationSection.astro';
+import CasesSection from '../src/components/CasesSection.astro';
+
+const controlItems = [
+  ['Правила общения', 'Определяете, какую информацию использует AI-агент, что он может делать и какие сценарии соблюдает'],
+  ['Передача сотруднику', 'Задаёте ситуации, в которых к обращению должен подключиться человек'],
+  ['История обращений', 'Видите записи, расшифровки и данные, собранные во время разговора'],
+  ['Качество диалогов', 'Отслеживаете результаты и корректируете сценарии по мере работы'],
+] as const;
+
+---
+
+<CasesSection />
+
+<IntegrationSection />
+
+<LaunchSection />
+
+<CallMarqueeSection />
+
+<ControlSection
+  copy="Вы задаёте правила общения, определяете, когда подключать сотрудника, и видите историю каждого обращения"
+  items={controlItems}
+/>
+
+<AlternativesSection includeServiceAssembly />
+
+<FaqSection />
+
+<DemoSection resultContext="работать в вашем бизнесе" />

@@ -1,0 +1,20 @@
+---
+import DemoRequestForm from './DemoRequestForm.astro';
+
+interface Props {
+  resultContext?: string;
+}
+
+const { resultContext = 'обрабатывать ваши входящие' } = Astro.props;
+---
+
+<section class="demo" id="demo">
+  <div class="narrow center">
+    <div class="demo-copy">
+      <p class="overline">[ демонстрация за 30 минут ]</p>
+      <h2 class="section-title section-title--on-light section-title--center">Посмотрите, как AI-агент будет {resultContext}</h2>
+      <p class="section-copy">На демонстрации разберём ваш сценарий, покажем платформу и возможные интеграции. После встречи будет понятно, какие задачи можно передать AI-агенту и с чего начать запуск.</p>
+    </div>
+    <DemoRequestForm />
+  </div>
+</section>

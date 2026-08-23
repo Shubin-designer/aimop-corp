@@ -1,0 +1,28 @@
+---
+import VoiceOrb from './VoiceOrb.astro';
+
+interface Props {
+  phoneHref?: `tel:${string}`;
+}
+
+const { phoneHref = 'tel:+74950856733' } = Astro.props;
+---
+
+<section class="call-marquee" aria-label="Позвонить AI-агенту">
+  <a class="marquee-track" href={phoneHref}>
+    {[0, 1, 2, 3].map(() => (
+      <span class="marquee-item">
+        <span class="marquee-icon" aria-hidden="true">
+          <svg class="tabler-icon tabler-icon-phone" viewBox="0 0 24 24">
+            <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+          </svg>
+        </span>
+        <span class="marquee-copy">
+          <span class="marquee-title">Попробуйте сами —<br />позвоните AI-агенту сейчас</span>
+          <small>нажмите на бегущую строку</small>
+        </span>
+      </span>
+    ))}
+  </a>
+  <VoiceOrb />
+</section>

@@ -1,0 +1,24 @@
+---
+import CaseCard from './CaseCard.astro';
+import { defaultCaseStudies, type CaseStudy } from '../data/case-studies';
+
+interface Props {
+  items?: readonly CaseStudy[];
+  title?: string;
+}
+
+const {
+  items = defaultCaseStudies,
+  title = 'Результаты клиентов',
+} = Astro.props;
+---
+
+<section class="cases shell">
+  <div class="center">
+    <p class="overline">[ кейсы ]</p>
+    <h2 class="section-title section-title--on-light section-title--center">{title}</h2>
+  </div>
+  <div class="case-list">
+    {items.map((item) => <CaseCard item={item} />)}
+  </div>
+</section>

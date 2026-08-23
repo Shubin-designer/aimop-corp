@@ -1,0 +1,22 @@
+---
+import '../styles/demo-modal.css';
+import DemoRequestForm from './DemoRequestForm.astro';
+---
+
+<dialog class="demo-modal" aria-labelledby="demo-modal-title" data-demo-dialog>
+  <div class="demo-modal__surface">
+    <header class="demo-modal__header">
+      <div class="demo-modal__title-wrap">
+        <h2 id="demo-modal-title">Запись на демо</h2>
+        <p>Разберём ваш сценарий, покажем платформу и возможные интеграции. После встречи будет понятно, какие задачи можно передать AI-агенту и с чего начать запуск.</p>
+      </div>
+      <button class="demo-modal__close" type="button" aria-label="Закрыть окно записи на демо" data-demo-close>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+        </svg>
+      </button>
+    </header>
+
+    <DemoRequestForm variant="modal" idPrefix="modal-demo" />
+  </div>
+</dialog>

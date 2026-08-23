@@ -19,10 +19,19 @@ import { footerGroups, legalLinks } from '../data/site-navigation';
         </div>
 
         <div class="footer-certifications">
-          <button class="footer-certification footer-certification--action" type="button" data-certificate-open aria-haspopup="dialog" aria-controls="software-certificate-dialog">
+          <div class="footer-certification">
             <img src="/assets/footer-domestic-product.png" alt="" loading="lazy" decoding="async" />
-            <span><strong>Отечественный AI-продукт</strong><small>свидетельство о госрегистрации № 2025692816</small></span>
-          </button>
+            <span>
+              <a
+                class="footer-certification-link link-neutral link-plain"
+                href="/documents/software-registration-certificate.pdf"
+                data-certificate-open
+                aria-haspopup="dialog"
+                aria-controls="software-certificate-dialog"
+              >Отечественный AI-продукт</a>
+              <small>свидетельство о госрегистрации № 2025692816</small>
+            </span>
+          </div>
           <div class="footer-certification">
             <img src="/assets/footer-skolkovo.png" alt="" loading="lazy" decoding="async" />
             <strong>Резидент Сколково</strong>

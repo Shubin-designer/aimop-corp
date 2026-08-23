@@ -1,15 +1,24 @@
 ---
 interface Props {
   label?: string;
+  showLabel?: boolean;
+  autoplay?: boolean;
+  theme?: 'light' | 'dark';
 }
 
-const { label = 'Позвонить AI-агенту' } = Astro.props;
+const { label = 'Позвонить AI-агенту', showLabel = true, autoplay = false, theme = 'light' } = Astro.props;
 const [firstLine, secondLine] = label.split(' AI-');
 ---
 
-<span class="voice-orb" data-voice-orb aria-hidden="true">
+<span
+  class="voice-orb"
+  data-voice-orb
+  data-voice-orb-autoplay={autoplay ? '' : undefined}
+  data-voice-orb-theme={theme}
+  aria-hidden="true"
+>
   <canvas class="voice-orb__canvas"></canvas>
-  <span class="voice-orb__label">
+  {showLabel && <span class="voice-orb__label">
     {firstLine}<br />{secondLine ? `AI-${secondLine}` : ''}
-  </span>
+  </span>}
 </span>
