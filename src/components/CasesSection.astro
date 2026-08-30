@@ -5,20 +5,37 @@ import { defaultCaseStudies, type CaseStudy } from '../data/case-studies';
 interface Props {
   items?: readonly CaseStudy[];
   title?: string;
+  showAllCasesLink?: boolean;
+  spacious?: boolean;
 }
 
 const {
   items = defaultCaseStudies,
   title = 'Результаты клиентов',
+  showAllCasesLink = true,
+  spacious = false,
 } = Astro.props;
+
+const precedingItems = items.slice(0, -1);
+const finalItem = items.at(-1);
 ---
 
-<section class="cases shell">
+<section class:list={['cases', 'shell', { 'cases--spacious': spacious }]}>
   <div class="center">
     <p class="overline">[ кейсы ]</p>
     <h2 class="section-title section-title--on-light section-title--center">{title}</h2>
   </div>
   <div class="case-list">
-    {items.map((item) => <CaseCard item={item} />)}
+    {precedingItems.map((item) => <CaseCard item={item} />)}
+    {finalItem && (
+      <div class="case-final-group">
+        <CaseCard item={finalItem} />
+        {showAllCasesLink && (
+          <div class="cases-footer">
+            <a class="button button--tertiary button--md" href="/cases">Все кейсы</a>
+          </div>
+        )}
+      </div>
+    )}
   </div>
 </section>

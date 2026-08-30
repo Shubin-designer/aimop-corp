@@ -1,0 +1,104 @@
+---
+import SiteLayout from '../src/layouts/SiteLayout.astro';
+import SiteHeader from '../src/components/SiteHeader.astro';
+import SiteFooter from '../src/components/SiteFooter.astro';
+import PainPointsSection from '../src/components/PainPointsSection.astro';
+import BenefitsSection from '../src/components/BenefitsSection.astro';
+import CallMarqueeSection from '../src/components/CallMarqueeSection.astro';
+import CasesSection from '../src/components/CasesSection.astro';
+import IntegrationSection from '../src/components/IntegrationSection.astro';
+import CapabilitiesSection from '../src/components/CapabilitiesSection.astro';
+import LaunchSection from '../src/components/LaunchSection.astro';
+import AlternativesSection from '../src/components/AlternativesSection.astro';
+import FaqSection from '../src/components/FaqSection.astro';
+import DemoSection from '../src/components/DemoSection.astro';
+import type { IndustryPageContent } from '../src/data/industry-pages';
+import '../landing-Incoming-processing/incoming.css';
+import './industry.css';
+
+interface Props {
+  content: IndustryPageContent;
+}
+
+const { content } = Astro.props;
+
+const serviceStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `https://ai-mop.ru${content.slug}#service`,
+  name: content.serviceName,
+  serviceType: content.serviceType,
+  url: `https://ai-mop.ru${content.slug}`,
+  description: content.seoDescription,
+  areaServed: {
+    '@type': 'Country',
+    name: 'Россия',
+  },
+  provider: {
+    '@type': 'Organization',
+    '@id': 'https://ai-mop.ru/#organization',
+    name: 'АИ МОП',
+    alternateName: 'AI МОП',
+    url: 'https://ai-mop.ru/',
+  },
+};
+---
+
+<SiteLayout
+  title={content.seoTitle}
+  description={content.seoDescription}
+  structuredData={serviceStructuredData}
+>
+  <main class="incoming-page industry-page">
+    <SiteHeader />
+
+    <section class="industry-hero" id="top" data-header-hero>
+      <div class="industry-hero__panel">
+        <div class="industry-hero__fog" data-case-fog aria-hidden="true"></div>
+        <div class="industry-hero__content">
+          <p class="overline">{content.hero.overline}</p>
+          <h1 class="page-title">
+            <span>{content.hero.title}</span>
+            <em>{content.hero.accent}</em>
+          </h1>
+          <p class="industry-hero__description">{content.hero.copy}</p>
+          <div class="action-group industry-hero__actions">
+            <button class="button button--primary button--2xl" type="button" data-demo-open>Записаться на демо</button>
+            <a class="button button--secondary button--2xl" href={content.agentPhoneHref}>Позвонить AI‑агенту</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <PainPointsSection items={content.painPoints} overline={null} />
+
+    <BenefitsSection items={content.benefits} surface="subtle" spacious />
+
+    <CallMarqueeSection phoneHref={content.agentPhoneHref} />
+
+    <CasesSection items={content.caseStudies} showAllCasesLink={false} spacious />
+
+    <IntegrationSection surface="lilac" />
+
+    <CapabilitiesSection
+      title={content.capabilities.title}
+      copy={content.capabilities.copy}
+      items={content.capabilities.items}
+      compact
+    />
+
+    <LaunchSection />
+
+    <AlternativesSection phoneHref={content.agentPhoneHref} />
+
+    <FaqSection />
+
+    <DemoSection resultContext={content.demo.resultContext} copy={content.demo.copy} />
+  </main>
+
+  <SiteFooter />
+
+  <script>
+    import '../src/scripts/case-study';
+  </script>
+</SiteLayout>

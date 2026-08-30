@@ -49,6 +49,10 @@
   --focus-ring: var(--color-lilac-400);
   --focus-ring-width: 3px;
   --focus-ring-offset: 3px;
+  --floating-surface-shadow: 0 .25rem .9375rem rgb(24 21 61 / 5%);
+  --decorative-icon-size: 3.25rem;
+  --decorative-icon-bg: var(--color-lilac-200);
+  --decorative-icon-fg: var(--color-lilac-800);
 
   --field-bg: var(--color-white);
   --field-text-label: var(--color-gray-900);
@@ -68,6 +72,10 @@
   --button-brand-secondary-bg-hover: var(--color-lilac-200);
   --button-brand-secondary-bg-pressed: var(--color-lilac-300);
   --button-brand-secondary-fg: var(--color-lilac-800);
+  --button-brand-tertiary-bg-default: var(--color-lilac-100);
+  --button-brand-tertiary-bg-hover: var(--color-lilac-200);
+  --button-brand-tertiary-bg-pressed: var(--color-lilac-300);
+  --button-brand-tertiary-fg: var(--color-lilac-800);
   --button-neutral-link-text-default: var(--color-gray-600);
   --button-neutral-link-text-hover: var(--color-gray-700);
   --button-neutral-link-text-pressed: var(--color-gray-800);
@@ -91,10 +99,10 @@
   --selection-fg-muted: var(--color-gray-600);
   --selection-fg-subtle: var(--color-gray-400);
 
-  /* Shared readable measures. Body copy must not grow with the layout
-     container: 750 px is the site-wide ceiling, while forms follow the
-     700 px Figma column. */
+  /* Shared readable measures. Section copy keeps its existing fluid measure
+     below 1024 px and uses the 700 px content column from 1024 px upward. */
   --site-reading-width: 46.875rem;
+  --site-section-copy-width: var(--site-reading-width);
   --site-form-width: 43.75rem;
 
   --indicator-red-bg: #fee2e2;
@@ -114,6 +122,8 @@
   --radius-sm: 10px;
   --radius-md: 12px;
   --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-6xl: 48px;
   --radius-full: 9999px;
 
   --motion-duration: 300ms;
@@ -197,6 +207,10 @@
   --type-section-copy-leading: 1.25rem;
   --type-display-title-size: 6rem;
   --type-display-title-leading: 5.875rem;
+}
+
+@media (min-width: 64rem) {
+  :root { --site-section-copy-width: 700px; }
 }
 
 /* Canonical responsive contract for the site.

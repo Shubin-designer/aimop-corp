@@ -1,10 +1,22 @@
 ---
-interface Props { step: number; }
-const { step } = Astro.props;
-const points = Array.from({ length: 5 }, (_, index) => index + 1);
+interface Props {
+  step: number;
+  total?: number;
+}
+
+const { step, total = 3 } = Astro.props;
+const points = Array.from({ length: total }, (_, index) => index + 1);
 ---
 
-<div class="registration-progress" role="progressbar" aria-label="Шаг регистрации" aria-valuemin="1" aria-valuemax="5" aria-valuenow={step}>
+<div
+  class="registration-progress"
+  role="progressbar"
+  aria-label={`Шаг ${step} из ${total}`}
+  aria-valuemin="1"
+  aria-valuemax={total}
+  aria-valuenow={step}
+  style={`--registration-progress-lines: ${Math.max(0, total - 1)}`}
+>
   {points.map((point) => (
     <>
       <span class:list={['registration-progress__point', { 'is-current': point === step, 'is-complete': point < step }]}></span>

@@ -1,4 +1,12 @@
-<section class="integration">
+---
+interface Props {
+  surface?: 'default' | 'lilac';
+}
+
+const { surface = 'default' } = Astro.props;
+---
+
+<section class:list={['integration', `integration--surface-${surface}`]}>
   <div class="integration-inner">
     <header class="integration-heading">
       <p class="overline">[ интеграции ]</p>

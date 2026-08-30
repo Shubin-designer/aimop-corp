@@ -1,4 +1,5 @@
 import { bindRussianTypography } from '../lib/russian-typography';
+import './focus-modality';
 
 const root = document.querySelector<HTMLElement>('[data-registration-page]');
 
@@ -170,13 +171,17 @@ if (root) {
     });
     const socials = root.querySelector<HTMLElement>('[data-registration-socials]');
     if (socials) socials.hidden = name !== 'phone' && name !== 'otp';
+    const businessProgress = root.querySelector<HTMLElement>('[data-registration-business-progress]');
+    if (businessProgress) businessProgress.hidden = name !== 'source' || accountType !== 'business';
 
     if (name === 'otp') startCountdown();
     else stopCountdown();
 
     window.scrollTo({ top: 0, behavior: reducedMotionMedia.matches ? 'auto' : 'smooth' });
     window.requestAnimationFrame(() => {
-      stepByName(name)?.querySelector<HTMLElement>('input, textarea, select, button, a')?.focus({ preventScroll: true });
+      const title = stepByName(name)?.querySelector<HTMLElement>('h2');
+      title?.setAttribute('tabindex', '-1');
+      title?.focus({ preventScroll: true });
     });
   };
 
@@ -229,7 +234,8 @@ if (root) {
       clearFieldError(control);
       const value = control.value.trim();
       let error = '';
-      if (control.required && !value) error = 'Заполните поле';
+      if (control instanceof HTMLInputElement && control.type === 'checkbox' && control.required && !control.checked) error = 'Подтвердите согласие';
+      else if (control.required && !value) error = 'Заполните поле';
       if (!error && control.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = 'Введите корректный email';
       if (!error && control.name === 'inn' && !/^(?:\d{10}|\d{12})$/.test(value)) error = 'ИНН должен содержать 10 или 12 цифр';
       if (error) {
@@ -347,7 +353,8 @@ if (root) {
     }
 
     if ((event.target as Element).closest('[data-registration-back-dynamic]')) {
-      showStep(accountType === 'business' ? 'business' : 'account');
+      const currentStep = (event.target as Element).closest<HTMLElement>('[data-registration-step]')?.dataset.registrationStep;
+      showStep(currentStep === 'source' && accountType === 'business' ? 'workspace' : accountType === 'business' ? 'business' : 'account');
       return;
     }
 
@@ -362,10 +369,6 @@ if (root) {
   root.addEventListener('input', (event) => {
     const control = event.target;
     if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return;
-    if (control instanceof HTMLTextAreaElement && control.matches('[data-agent-task]')) {
-      const counter = root.querySelector<HTMLOutputElement>('[data-agent-task-count]');
-      if (counter) counter.textContent = `${control.value.length} / ${control.maxLength}`;
-    }
     if (control instanceof HTMLInputElement && (control.name === 'otp' || control.name === 'inn')) control.value = control.value.replace(/\D/g, '');
     if (control instanceof HTMLInputElement && control.name === 'password') updatePasswordRules();
     if (control.getAttribute('aria-invalid') === 'true') clearFieldError(control);
@@ -532,7 +535,8 @@ if (root) {
           phone.focus();
           return;
         }
-        root.querySelectorAll<HTMLElement>('[data-registration-phone]').forEach((output) => { output.textContent = phone.value; });
+        const phoneLabel = phone.value.replaceAll(' ', '\u00a0');
+        root.querySelectorAll<HTMLElement>('[data-registration-phone]').forEach((output) => { output.textContent = phoneLabel; });
         showStep('otp');
         return;
       }
@@ -594,7 +598,8 @@ if (root) {
         const selected = validateRadioGroup(form, 'accountType', 'Выберите тип аккаунта');
         if (!selected) return;
         accountType = selected.value;
-        showStep(accountType === 'business' ? 'business' : 'workspace');
+        root.dataset.registrationAccountType = accountType;
+        showStep(accountType === 'business' ? 'business' : 'source');
         return;
       }
 
@@ -614,11 +619,9 @@ if (root) {
         const selected = validateRadioGroup(form, 'source', 'Выберите один из вариантов');
         if (!selected) return;
         if (selected.value === 'other' && !validateRequiredFields(form)) return;
-        showStep('agent');
+        window.location.assign('/login');
         return;
       }
-
-      if (name === 'agent' && validateRequiredFields(form)) window.location.assign('/login');
     });
   });
 

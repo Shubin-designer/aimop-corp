@@ -20,6 +20,8 @@
   transform: translateY(0) scale(1);
 }
 
+.demo-modal:focus { outline: 0; }
+
 @starting-style {
   .demo-modal[open] {
     opacity: 0;

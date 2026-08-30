@@ -11,6 +11,8 @@ import LaunchSection from '../src/components/LaunchSection.astro';
 import IntegrationSection from '../src/components/IntegrationSection.astro';
 import CasesSection from '../src/components/CasesSection.astro';
 import ActionExamplesSection from '../src/components/ActionExamplesSection.astro';
+import PainPointsSection from '../src/components/PainPointsSection.astro';
+import BenefitsSection from '../src/components/BenefitsSection.astro';
 import { createDefaultActionExamples } from '../src/data/action-examples';
 import { inboundSolutionContent, type SolutionLandingContent } from './solution-content';
 import './incoming.css';
@@ -34,14 +36,6 @@ const heroGradientCells = [
   { x: 62.5, y: 45.4, height: 54.6, surfaceHeight: 183.15 },
   { x: 75, y: 39.46, height: 60.54, surfaceHeight: 165.18 },
   { x: 87.5, y: 22.12, height: 77.88, surfaceHeight: 128.4 },
-];
-
-const benefitIcons = [
-  'icon-24-hours.svg',
-  'icon-chatbot.svg',
-  'icon-desktop-down.svg',
-  'icon-user-star.svg',
-  'icon-user-dollar.svg',
 ];
 
 const serviceStructuredData = {
@@ -113,7 +107,7 @@ const serviceStructuredData = {
           <p>{content.hero.copy}</p>
           <div class="action-group hero-actions">
             <button class="button button--primary button--2xl" type="button" data-demo-open>Записаться на демо</button>
-            <a class="button button--secondary button--2xl" href="tel:+74950856733">Позвонить AI-агенту</a>
+            <a class="button button--secondary button--2xl" href="tel:+74950856733">Позвонить AI‑агенту</a>
           </div>
           <div class="integration-dots" aria-label="Интеграции: amoCRM, Битрикс24, YCLIENTS, МойСклад, Google">
             <span class="integration-dot integration-dot--amo"><img src="/assets/integrations/amocrm.svg" alt="amoCRM" /></span>
@@ -126,31 +120,11 @@ const serviceStructuredData = {
       </div>
     </section>
 
-    <section class="pain">
-      <div class="pain-inner shell">
-        <div class="pain-center">
-          <p class="overline">[ до подключения ]</p>
-          <h2 class="display-title">Узнаёте<br /><em>себя?</em></h2>
-        </div>
-        {content.painPoints.map((point, i) => <article class={`scroll-note pain-note pain-note--${i + 1}`}><span>!</span><p>{point}</p></article>)}
-      </div>
-    </section>
+    <PainPointsSection items={content.painPoints} />
 
     <ActionExamplesSection items={actionExamples} />
 
-    <section class="solution shell">
-      <div class="solution-layout">
-        <div class="solution-heading"><p class="overline">[ решение ]</p><h2 class="section-title section-title--on-light">Что меняется<br />после подключения</h2></div>
-        <div class="benefit-list">
-          {content.benefits.map((benefit, index) => (
-            <article>
-              <span class="benefit-icon"><img src={`/assets/${benefitIcons[index % benefitIcons.length]}`} alt="" loading="lazy" decoding="async" /></span>
-              <div><h3>{benefit.title}</h3><p>{benefit.copy}</p></div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <BenefitsSection items={content.benefits} />
 
     <CallMarqueeSection phoneHref={content.agentPhoneHref} />
 

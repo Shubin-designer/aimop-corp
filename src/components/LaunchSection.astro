@@ -7,7 +7,7 @@ const steps = [
 ] as const;
 ---
 
-<section class="launch">
+<section class="launch" data-step-sequence>
   <div class="launch-inner shell">
     <p class="overline">[ запуск ]</p>
     <h2 class="section-title section-title--on-light">Простое подключение<br />в 4 этапа:</h2>
@@ -15,7 +15,7 @@ const steps = [
       {steps.map(([title, copy], index) => (
         <article>
           <div class="step-content">
-            <span>{index + 1}</span>
+            <span class="decorative-icon">{index + 1}</span>
             <h3>{title}</h3>
             <p>{copy}</p>
           </div>

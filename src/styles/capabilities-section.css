@@ -1,0 +1,96 @@
+.capabilities-section {
+  position: relative;
+  padding: clamp(6rem, 9vw, 11.25rem) 2rem;
+  overflow: clip;
+  background: linear-gradient(180deg, var(--color-lilac-100) 0%, var(--bg-subtle) 100%);
+  isolation: isolate;
+}
+
+.capabilities-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: url('/assets/grain.webp') repeat 0 0 / 40rem 22.5rem;
+  content: '';
+  mix-blend-mode: overlay;
+  opacity: .18;
+  pointer-events: none;
+}
+
+.capabilities-section__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(4rem, 8vw, 10rem);
+}
+
+.capabilities-section__heading {
+  width: min(42%, 43rem);
+  flex: 0 0 auto;
+  text-align: left;
+}
+
+.capabilities-section__heading .section-copy { max-width: 38rem; }
+
+.capability-list {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 4vw, 4rem);
+}
+
+.capability-list article {
+  display: flex;
+  min-height: 12rem;
+  align-items: flex-start;
+  gap: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  padding: 2rem 0;
+}
+
+.capability-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.capability-list h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.25; }
+.capability-list p { margin-top: .625rem; color: var(--text-muted); font-size: .9375rem; line-height: 1.45; }
+
+@media (min-width: 64rem) {
+  /* Compact is the explicit 1920 Beauty-industry composition from Figma:
+     six items in two columns inside a 640px Lilac-100 section. */
+  .capabilities-section--compact {
+    padding-block: 9rem;
+    background: var(--color-lilac-100);
+  }
+
+  .capabilities-section--compact .capabilities-section__inner { gap: 1.25rem; }
+  .capabilities-section--compact .capabilities-section__heading { width: calc(50% - .625rem); }
+  .capabilities-section--compact .capability-list { gap: 2rem; }
+  .capabilities-section--compact .capability-list article { min-height: 6rem; gap: 1.25rem; border: 0; padding: 0; }
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .capabilities-section { padding: 5rem 1.25rem; }
+  .capabilities-section__inner { flex-direction: column; gap: 2rem; padding-inline: 0; }
+  .capabilities-section__heading { width: 100%; }
+  .capability-list { gap: 1.75rem; }
+  .capability-list article { min-height: 0; padding: 0; }
+  .capability-list h3 { font-size: 1.25rem; line-height: 1.5rem; }
+  .capability-list p { margin-top: .75rem; font-size: 1rem; line-height: 1.25rem; }
+}
+
+@media (max-width: 47.999rem) {
+  .capabilities-section { padding: 6rem 1rem; }
+  .capabilities-section__inner { flex-direction: column; gap: 2.5rem; }
+  .capabilities-section__heading { width: 100%; }
+  .capability-list { width: 100%; grid-template-columns: 1fr; }
+  .capability-list article { min-height: 0; padding: 1.5rem 0; }
+}

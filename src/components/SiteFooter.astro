@@ -40,12 +40,12 @@ import { footerGroups, legalLinks } from '../data/site-navigation';
       </div>
 
       <nav class="footer-navigation" aria-label="Навигация в подвале">
-        {footerGroups.map((group) => (
+        {footerGroups.filter((group) => !group.hidden).map((group) => (
           <div class="footer-group">
             {group.href
               ? <a class="footer-group-title footer-group-title--link footer-text-link link-brand link-plain" href={group.href}>{group.title}</a>
               : <span class="footer-group-title">{group.title}</span>}
-            {group.links.map((link) => (
+            {group.links.filter((link) => !link.hidden).map((link) => (
               <a
                 class="footer-text-link link-neutral link-plain"
                 href={link.href}

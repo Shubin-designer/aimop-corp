@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import DemoSection from '../../components/DemoSection.astro';
+import CasePreviewCard from '../../components/CasePreviewCard.astro';
+import { allCaseOverviews } from '../../data/case-studies';
+import '../../../landing-Incoming-processing/incoming.css';
+import '../../styles/cases-directory.css';
+
+const pageDescription = 'Кейсы внедрения AI‑агентов: задачи компаний, изменения после запуска и измеримые результаты.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Кейсы внедрения AI‑агентов',
+  description: pageDescription,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allCaseOverviews.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title,
+      url: item.href,
+    })),
+  },
+};
+---
+
+<SiteLayout
+  title="Кейсы внедрения AI‑агентов — АИ МОП"
+  description={pageDescription}
+  socialImage={allCaseOverviews[0]?.image.src}
+  structuredData={structuredData}
+>
+  <main class="incoming-page cases-directory-page">
+    <SiteHeader />
+
+    <section class="cases-directory-hero" data-header-hero>
+      <div class="cases-directory-hero__panel">
+        <div class="cases-directory-hero__fog" data-case-fog aria-hidden="true"></div>
+        <div class="cases-directory-hero__copy">
+          <p class="overline">[ голосовые и текстовые AI‑агенты ]</p>
+          <h1 class="page-title">Кейсы внедрения AI‑агентов</h1>
+          <p>Показываем, какие процессы компании передали AI‑агентам, что изменилось после запуска и каких результатов удалось достичь.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases-directory-list" aria-label="Все кейсы">
+      <div class="shell cases-directory-list__inner">
+        {allCaseOverviews.map((item) => <CasePreviewCard item={item} />)}
+      </div>
+    </section>
+
+    <DemoSection />
+  </main>
+  <SiteFooter />
+
+  <script>
+    import '../../scripts/case-study';
+  </script>
+</SiteLayout>

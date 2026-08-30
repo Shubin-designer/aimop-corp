@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: readonly string[];
+  overline?: string | null;
+}
+
+const {
+  items,
+  overline = '[ до подключения ]',
+} = Astro.props;
+---
+
+<section class="pain">
+  <div class="pain-inner shell">
+    <div class="pain-center">
+      {overline && <p class="overline">{overline}</p>}
+      <h2 class="display-title">Узнаёте<br /><em>себя?</em></h2>
+    </div>
+    {items.map((item, index) => (
+      <article class={`scroll-note pain-note pain-note--${index + 1}`}>
+        <span>!</span>
+        <p>{item}</p>
+      </article>
+    ))}
+  </div>
+</section>

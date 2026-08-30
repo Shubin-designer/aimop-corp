@@ -30,7 +30,7 @@ import { primaryNavigation } from '../data/site-navigation';
           data-nav-menu-panel
         >
           <div class="nav-menu__groups">
-            {item.menu.map((group, groupIndex) => (
+            {item.menu.filter((group) => !group.hidden).map((group, groupIndex) => (
               <section class:list={[
                 'nav-menu__group',
                 `nav-menu__group--${item.key}-${groupIndex + 1}`,
@@ -38,7 +38,7 @@ import { primaryNavigation } from '../data/site-navigation';
               ]}>
                 {group.label && <p class="nav-menu__label">{group.label}</p>}
                 <div class="nav-menu__links">
-                  {group.links.map((link) => (
+                  {group.links.filter((link) => !link.hidden).map((link) => (
                     <a
                       class="nav-menu__link"
                       href={link.href}
@@ -59,7 +59,7 @@ import { primaryNavigation } from '../data/site-navigation';
   </nav>
   <div class="header-actions">
     <a class="phone link-brand link-plain" href="tel:+74951474303">+7 (495) 147-43-03</a>
-    <a class="button button--primary button--sm login" href="/registration">Войти</a>
+    <a class="button button--primary button--md login" href="/registration">Войти</a>
   </div>
   <button
     class="menu-toggle"

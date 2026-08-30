@@ -53,7 +53,7 @@ export function createDefaultActionExamples({
     {
       kind: 'audio',
       title: 'Входящий звонок: консультация по продукту',
-      copy: 'Клиент задаёт вопросы, AI-агент уточняет потребность и помогает подобрать решение.',
+      copy: 'Клиент задаёт вопросы, AI‑агент уточняет потребность и помогает подобрать решение.',
       audioSrc: '/assets/audio/inbound-consultation.mp3',
       duration: '3:24',
       image: defaultImage,
@@ -61,7 +61,7 @@ export function createDefaultActionExamples({
     {
       kind: 'audio',
       title: 'Входящий звонок: запись на встречу',
-      copy: 'AI-агент уточняет удобное время, собирает данные и подтверждает запись.',
+      copy: 'AI‑агент уточняет удобное время, собирает данные и подтверждает запись.',
       audioSrc: '/assets/audio/inbound-appointment.mp3',
       duration: '3:50',
       image: defaultImage,
@@ -69,7 +69,7 @@ export function createDefaultActionExamples({
     {
       kind: 'text',
       title: 'Переписка в соц. сетях: уточнение цены',
-      copy: 'Клиент спрашивает о цене. AI-агент уточняет детали, отвечает на вопрос и помогает перейти к следующему шагу.',
+      copy: 'Клиент спрашивает о цене. AI‑агент уточняет детали, отвечает на вопрос и помогает перейти к следующему шагу.',
       badge: 'Скоро',
       actionLabel: 'Открыть переписку',
       actionDisabled: true,
@@ -77,7 +77,7 @@ export function createDefaultActionExamples({
     },
     {
       kind: 'call',
-      title: 'Поговорите с AI-агентом сами',
+      title: 'Поговорите с AI‑агентом сами',
       copy: 'Позвоните, задайте свой вопрос и оцените, как он ведёт диалог',
       phoneHref,
       phoneLabel,

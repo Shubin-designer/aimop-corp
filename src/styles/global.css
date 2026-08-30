@@ -106,7 +106,20 @@ p, li { text-wrap: pretty; }
 .section-title--center { text-align: center; }
 .section-title--on-light { --heading-gradient: var(--heading-gradient-on-light); }
 .section-title--on-dark { --heading-gradient: var(--heading-gradient-on-dark); }
-.section-copy { width: min(100%, var(--site-reading-width)); max-width: var(--site-reading-width); color: var(--text-muted); font-size: var(--type-section-copy-size); line-height: var(--type-section-copy-leading); }
+.section-copy { width: min(100%, var(--site-section-copy-width)); max-width: var(--site-section-copy-width); color: var(--text-muted); font-size: var(--type-section-copy-size); line-height: var(--type-section-copy-leading); }
+
+.decorative-icon {
+  display: grid;
+  width: var(--decorative-icon-size);
+  height: var(--decorative-icon-size);
+  flex: 0 0 var(--decorative-icon-size);
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--decorative-icon-bg);
+  color: var(--decorative-icon-fg);
+}
+.decorative-icon--dark { background: rgb(238 236 246 / 30%); color: var(--color-lilac-300); }
 
 /* Shared title stack: regular section headings use the compact Figma rhythm.
    Hero and other display compositions opt into title/padding-lg separately. */
@@ -126,6 +139,9 @@ p, li { text-wrap: pretty; }
 .button--secondary { background: var(--button-brand-secondary-bg-default); color: var(--button-brand-secondary-fg); }
 .button--secondary:hover { background: var(--button-brand-secondary-bg-hover); }
 .button--secondary:active { background: var(--button-brand-secondary-bg-pressed); }
+.button--tertiary { background: var(--button-brand-tertiary-bg-default); color: var(--button-brand-tertiary-fg); }
+.button--tertiary:hover { background: var(--button-brand-tertiary-bg-hover); }
+.button--tertiary:active { background: var(--button-brand-tertiary-bg-pressed); }
 .button:disabled,
 .button[aria-disabled="true"] { cursor: not-allowed; opacity: var(--component-disabled-opacity); pointer-events: none; }
 
@@ -238,7 +254,7 @@ p, li { text-wrap: pretty; }
   outline: 0;
   box-shadow: none;
 }
-.field__control:focus-visible {
+html[data-focus-modality="keyboard"] .field__control:focus-visible {
   border-color: var(--field-border-active);
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -291,7 +307,7 @@ p, li { text-wrap: pretty; }
 }
 
 /* UI kit: one focus treatment for every keyboard-focusable control. */
-:where(
+html[data-focus-modality="keyboard"] :where(
   a,
   button,
   input:not([type="hidden"]),
@@ -302,4 +318,14 @@ p, li { text-wrap: pretty; }
 ):focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring) !important;
   outline-offset: var(--focus-ring-offset) !important;
+}
+
+html[data-focus-modality="keyboard"] .field__control:-webkit-autofill:focus-visible {
+  outline: 0 !important;
+  outline-offset: 0 !important;
+}
+
+html[data-focus-modality="keyboard"] .field__control:autofill:focus-visible {
+  outline: 0 !important;
+  outline-offset: 0 !important;
 }

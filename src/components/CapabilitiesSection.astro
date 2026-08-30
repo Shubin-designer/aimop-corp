@@ -1,0 +1,41 @@
+---
+import HeroIcon from './HeroIcon.astro';
+import '../styles/capabilities-section.css';
+import type { HeroIconName } from '../data/icon-names';
+
+export interface CapabilityItem {
+  icon: HeroIconName;
+  title: string;
+  copy: string;
+}
+
+interface Props {
+  title: string;
+  copy: string;
+  items: readonly CapabilityItem[];
+  compact?: boolean;
+}
+
+const { title, copy, items, compact = false } = Astro.props;
+---
+
+<section class:list={['capabilities-section', { 'capabilities-section--compact': compact }]}>
+  <div class="shell capabilities-section__inner">
+    <header class="solution-heading capabilities-section__heading">
+      <p class="overline">[ возможности ]</p>
+      <h2 class="section-title section-title--on-light">{title}</h2>
+      <p class="section-copy">{copy}</p>
+    </header>
+    <div class="capability-list">
+      {items.map((item) => (
+        <article>
+          <span class="decorative-icon capability-icon"><HeroIcon name={item.icon} /></span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

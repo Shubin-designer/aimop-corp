@@ -4,6 +4,7 @@ const ORGANIZATION_ABBREVIATION = /(^|[\s(«„“"—–-])((?:ООО|АО|ПА
 
 export function bindRussianTypography(value: string) {
   return value
+    .replace(/AI-агент/giu, 'AI\u2011агент')
     .replace(
       SHORT_RUSSIAN_SEQUENCE,
       (_match, boundary: string, sequence: string) => `${boundary}${sequence.replace(/\s+/gu, '\u00a0')}`,

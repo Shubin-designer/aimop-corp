@@ -1,0 +1,185 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import DemoSection from './DemoSection.astro';
+import CallMarqueeSection from './CallMarqueeSection.astro';
+import type { CasePageContent } from '../data/case-pages';
+import '../../landing-Incoming-processing/incoming.css';
+import '../styles/case-study.css';
+
+interface Props {
+  content: CasePageContent;
+}
+
+const { content } = Astro.props;
+const canonicalPath = `/cases/${content.slug}`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: content.hero.title,
+  description: content.seoDescription,
+  image: content.hero.image.src,
+  mainEntityOfPage: canonicalPath,
+  author: {
+    '@type': 'Organization',
+    name: 'АИ МОП',
+    url: 'https://ai-mop.ru/',
+  },
+};
+---
+
+<SiteLayout
+  title={content.seoTitle}
+  description={content.seoDescription}
+  socialImage={content.hero.image.src}
+  structuredData={structuredData}
+>
+  <main class="incoming-page case-study-page">
+    <SiteHeader />
+
+    <section class="case-study-hero" id="top" data-header-hero>
+      <div class="case-study-hero__panel">
+        <div class="case-study-hero__fog" data-case-fog aria-hidden="true"></div>
+        <div class="case-study-hero__layout">
+          <div class="case-study-hero__copy">
+            <p class="overline">{content.hero.overline}</p>
+            <h1 class="page-title">{content.hero.title}</h1>
+            <p class="case-study-hero__description">{content.hero.copy}</p>
+            <div class="action-group case-study-hero__actions">
+              <button class="button button--primary button--2xl" type="button" data-demo-open>Записаться на демо</button>
+            </div>
+          </div>
+
+          <figure class="case-study-hero__media">
+            <img
+              src={content.hero.image.src}
+              alt={content.hero.image.alt}
+              width={content.hero.image.width}
+              height={content.hero.image.height}
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study-situation">
+      <div class="case-study-situation__copy">
+        <p class="overline">{content.situation.overline}</p>
+        <h2 class="section-title section-title--on-light section-title--center">{content.situation.title}</h2>
+        <p class="section-copy">{content.situation.copy}</p>
+      </div>
+    </section>
+
+    <section class="launch case-study-problems" data-step-sequence>
+      <div class="launch-inner shell">
+        <p class="overline">{content.problems.overline}</p>
+        <h2 class="section-title section-title--on-light">{content.problems.title}</h2>
+        <p class="section-copy case-study-problems__copy">{content.problems.copy}</p>
+
+        <div class="steps case-study-problems__list">
+          {content.problems.items.map((item) => (
+            <article>
+              <div class="step-content">
+                <span
+                  class="decorative-icon benefit-icon"
+                  style={`--benefit-icon-image: url("${item.icon}")`}
+                  aria-hidden="true"
+                ></span>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="solution shell case-study-solution">
+      <div class="solution-layout">
+        <header class="solution-heading case-study-heading">
+          <p class="overline">{content.solution.overline}</p>
+          <h2 class="section-title section-title--on-light">{content.solution.title}</h2>
+          <p class="section-copy">{content.solution.copy}</p>
+        </header>
+
+        <div class="benefit-list">
+          {content.solution.items.map((item) => (
+            <article>
+              <span
+                class="decorative-icon benefit-icon"
+                style={`--benefit-icon-image: url("${item.icon}")`}
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study-results">
+      <div class="shell">
+        <header class="case-study-results__heading">
+          <p class="overline">{content.results.overline}</p>
+          <h2 class="section-title section-title--on-light section-title--center">{content.results.title}</h2>
+        </header>
+
+        <div class="case-compare case-study-results__compare">
+          <section class="case-panel">
+            <h4>До внедрения AI‑агента</h4>
+            {content.results.beforeCaption && <p class="case-panel__caption">{content.results.beforeCaption}</p>}
+            <div class:list={['metrics', { 'metrics--two-columns': content.results.columns === 2 }]}>
+              {content.results.before.map((metric) => (
+                <div class="metric">
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                  {metric.note && <small>{metric.note}</small>}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="case-panel case-panel--after">
+            <h4>После внедрения AI‑агента</h4>
+            {content.results.afterCaption && <p class="case-panel__caption">{content.results.afterCaption}</p>}
+            <div class:list={['metrics', { 'metrics--two-columns': content.results.columns === 2 }]}>
+              {content.results.after.map((metric) => (
+                <div class:list={['metric', { 'metric--negative': metric.noteTone === 'negative' }]}>
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                  {metric.note && (
+                    <small>{metric.note}</small>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {content.outcome && (
+      <section class="case-study-outcome">
+        <div class="case-study-outcome__copy">
+          <p class="overline">{content.outcome.overline}</p>
+          <h2 class="display-title">{content.outcome.title}</h2>
+        </div>
+      </section>
+    )}
+
+    <CallMarqueeSection phoneHref={content.agentPhoneHref} />
+
+    <DemoSection resultContext={content.demoContext} copy={content.demoCopy} />
+  </main>
+  <SiteFooter />
+
+  <script>
+    import '../scripts/case-study';
+  </script>
+</SiteLayout>

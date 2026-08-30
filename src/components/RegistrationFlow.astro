@@ -137,8 +137,7 @@ const minuteOptions = [
 
           <form class="registration-step" data-registration-step="account" hidden novalidate>
             <header class="registration-step__header">
-              <RegistrationProgress step={1} />
-              <h2>Как вы будете пользоваться платформой?</h2>
+              <h2>Как вы будете пользоваться?</h2>
               <p>От выбранного варианта зависят доступные возможности.</p>
             </header>
             <div class="registration-step__body">
@@ -156,7 +155,7 @@ const minuteOptions = [
 
           <form class="registration-step" data-registration-step="business" hidden novalidate>
             <header class="registration-step__header">
-              <RegistrationProgress step={2} />
+              <RegistrationProgress step={1} />
               <h2>Данные организации</h2>
               <p>Укажите рабочий email, название организации и ИНН.</p>
             </header>
@@ -164,6 +163,14 @@ const minuteOptions = [
               <label class="field registration-field"><span class="field__label">Email*</span><input class="field__control" type="email" name="email" autocomplete="email" placeholder="Введите email" required /><span class="field__message" aria-live="polite"></span></label>
               <label class="field registration-field"><span class="field__label">Организация*</span><input class="field__control" type="text" name="organization" autocomplete="organization" placeholder="Введите название организации" required /><span class="field__message" aria-live="polite"></span></label>
               <label class="field registration-field"><span class="field__label">ИНН*</span><input class="field__control" type="text" name="inn" inputmode="numeric" maxlength="12" placeholder="1234567890" required /><span class="field__message" aria-live="polite"></span></label>
+              <div class="registration-field registration-consent-field">
+                <label class="registration-consent">
+                  <input type="checkbox" name="partnerConsent" />
+                  <span class="registration-consent__control" aria-hidden="true"><RegistrationIcon name="check" size={14} /></span>
+                  <span>Я даю согласие на передачу моих персональных данных партнёрам АИ МОП, включённым в реестр партнёров, для связи со мной и предложения услуг связанных с их деятельностью в качестве партнера-интегратора АИ МОП.</span>
+                </label>
+                <span class="field__message" aria-live="polite"></span>
+              </div>
               <div class="registration-step__navigation">
                 <button class="button button--secondary button--lg" type="button" data-registration-back="account">Назад</button>
                 <button class="button button--primary button--lg" type="submit">Продолжить</button>
@@ -174,7 +181,7 @@ const minuteOptions = [
 
           <form class="registration-step registration-step--long" data-registration-step="workspace" hidden novalidate>
             <header class="registration-step__header">
-              <RegistrationProgress step={3} />
+              <RegistrationProgress step={2} />
               <h2>Рабочее пространство</h2>
             </header>
             <div class="registration-step__body registration-step__body--workspace">
@@ -227,7 +234,9 @@ const minuteOptions = [
 
           <form class="registration-step registration-step--long" data-registration-step="source" hidden novalidate>
             <header class="registration-step__header">
-              <RegistrationProgress step={4} />
+              <div class="registration-business-progress" data-registration-business-progress hidden>
+                <RegistrationProgress step={3} />
+              </div>
               <h2>Как вы узнали про нас?</h2>
               <p>От выбранного варианта зависят доступные возможности.</p>
             </header>
@@ -244,36 +253,10 @@ const minuteOptions = [
               </label>
               <p class="registration__group-error" data-group-error aria-live="polite"></p>
               <div class="registration-step__navigation">
-                <button class="button button--secondary button--lg" type="button" data-registration-back="workspace">Назад</button>
+                <button class="button button--secondary button--lg" type="button" data-registration-back-dynamic>Назад</button>
                 <button class="button button--primary button--lg" type="submit">Продолжить</button>
               </div>
-              <button class="registration__text-button link-neutral link-underline" type="button" data-registration-skip="agent">Пропустить</button>
-            </div>
-          </form>
-
-          <form class="registration-step registration-step--agent" data-registration-step="agent" hidden novalidate>
-            <header class="registration-step__header">
-              <RegistrationProgress step={5} />
-              <h2>Опишите задачу, и я создам первого агента</h2>
-              <p>Расскажите, что должен делать агент. Детали можно будет изменить позже.</p>
-            </header>
-            <div class="registration-step__body registration-step__body--agent">
-              <label class="field registration-field registration-agent-task">
-                <span class="field__label">Задача первого агента</span>
-                <span class="registration-agent-task__meta">
-                  <span>Можно начать с нескольких предложений.</span>
-                  <output class="registration-agent-task__counter" for="registration-agent-task" data-agent-task-count>0 / 500</output>
-                </span>
-                <textarea class="field__control" id="registration-agent-task" name="agentTask" rows="7" maxlength="500" placeholder="Например: принимать входящие звонки, отвечать на частые вопросы и записывать клиентов на консультацию" data-agent-task required></textarea>
-                <span class="field__message" aria-live="polite"></span>
-              </label>
-              <div class="registration-agent-actions">
-                <div class="registration-step__navigation">
-                  <button class="button button--secondary button--lg" type="button" data-registration-back="source">Назад</button>
-                  <button class="button button--primary button--lg" type="submit">Продолжить</button>
-                </div>
-                <a class="registration__text-button link-neutral link-underline" href="/login">Пропустить</a>
-              </div>
+              <a class="registration__text-button link-neutral link-underline" href="/login">Пропустить</a>
             </div>
           </form>
         </div>

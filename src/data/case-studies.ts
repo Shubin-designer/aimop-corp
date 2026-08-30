@@ -1,7 +1,16 @@
+import {
+  beautyCasePage,
+  bflCasePage,
+  dentistryCasePage,
+  hrCasePage,
+  logisticsCasePage,
+} from './case-pages';
+
 export interface CaseMetric {
   value: string;
   label: string;
   note?: string;
+  cardSpan?: 2 | 3;
 }
 
 export interface CaseStudyImage {
@@ -18,48 +27,97 @@ export interface CaseStudy {
   after: readonly CaseMetric[];
   detailsHref: string;
   demoHref: string;
+  metricColumns?: 2 | 3;
   image?: CaseStudyImage;
 }
 
-const dentistryBefore: readonly CaseMetric[] = [
-  { value: '2400', label: 'Обработано контактов', note: '−31% от базы' },
-  { value: '744', label: 'Установлено контактов', note: '31% конверсия' },
-  { value: '96', label: 'Записей на приём', note: '4% от обработанных' },
-  { value: '66', label: 'визитов' },
-  { value: '69%', label: 'доходимость' },
+export interface CaseOverview {
+  title: string;
+  copy: string;
+  href: string;
+  image: CaseStudyImage;
+}
+
+export const allCaseOverviews: readonly CaseOverview[] = [
+  {
+    title: 'Стоматология',
+    copy: dentistryCasePage.hero.title,
+    href: `/cases/${dentistryCasePage.slug}`,
+    image: dentistryCasePage.hero.image,
+  },
+  {
+    title: 'Бьюти',
+    copy: beautyCasePage.hero.title,
+    href: `/cases/${beautyCasePage.slug}`,
+    image: beautyCasePage.hero.image,
+  },
+  {
+    title: 'HR',
+    copy: hrCasePage.hero.title,
+    href: `/cases/${hrCasePage.slug}`,
+    image: hrCasePage.hero.image,
+  },
+  {
+    title: 'Логистика',
+    copy: logisticsCasePage.hero.title,
+    href: `/cases/${logisticsCasePage.slug}`,
+    image: logisticsCasePage.hero.image,
+  },
+  {
+    title: 'Банкротство физических лиц',
+    copy: bflCasePage.hero.title,
+    href: `/cases/${bflCasePage.slug}`,
+    image: bflCasePage.hero.image,
+  },
 ];
 
-const dentistryAfter: readonly CaseMetric[] = [
-  { value: '13 800', label: 'Обработано контактов', note: '+475% рост' },
-  { value: '4 968', label: 'Установлено контактов', note: '36% конверсия' },
-  { value: '511', label: 'Записей на приём', note: '3.7% от обработанных' },
-  { value: '363', label: 'визита' },
-  { value: '71%', label: 'доходимость' },
-];
+export const beautyCaseStudy: CaseStudy = {
+  title: 'Бьюти',
+  subtitle: 'на 67% увеличили число состоявшихся визитов',
+  before: beautyCasePage.results.before,
+  after: beautyCasePage.results.after.map((metric, index) => (
+    index === beautyCasePage.results.after.length - 1
+      ? { ...metric, cardSpan: 2 as const }
+      : metric
+  )),
+  detailsHref: '/cases/beauty',
+  demoHref: '#demo',
+  image: beautyCasePage.hero.image,
+};
 
 export const defaultCaseStudies: readonly CaseStudy[] = [
   {
     title: 'Стоматология',
     subtitle: 'реактивировали старую базу из 13 800 контактов',
-    before: dentistryBefore,
-    after: dentistryAfter,
-    detailsHref: '/cases/dentistry-reactivation',
+    before: dentistryCasePage.results.before,
+    after: dentistryCasePage.results.after,
+    detailsHref: '/cases/dentistry',
     demoHref: '#demo',
+    image: dentistryCasePage.hero.image,
   },
   {
-    title: 'Кейс-2',
-    subtitle: 'реактивировали старую базу из 13 800 контактов',
-    before: dentistryBefore,
-    after: dentistryAfter,
-    detailsHref: '/cases',
+    title: 'Банкротство физических лиц',
+    subtitle: 'увеличили число состоявшихся консультаций на 52%',
+    before: bflCasePage.results.before,
+    after: bflCasePage.results.after,
+    detailsHref: '/cases/bfl',
     demoHref: '#demo',
+    image: {
+      src: '/assets/cases/bfl-hero.webp',
+      alt: 'Судейский молоток на рабочем столе',
+      width: 1920,
+      height: 1280,
+    },
   },
+  beautyCaseStudy,
   {
-    title: 'Кейс-3',
-    subtitle: 'реактивировали старую базу из 13 800 контактов',
-    before: dentistryBefore,
-    after: dentistryAfter,
-    detailsHref: '/cases',
+    title: 'Логистика',
+    subtitle: 'в 7 раз увеличили ежемесячный охват базы потенциальных клиентов',
+    before: logisticsCasePage.results.before,
+    after: logisticsCasePage.results.after,
+    detailsHref: '/cases/logistics',
     demoHref: '#demo',
+    metricColumns: 2,
+    image: logisticsCasePage.hero.image,
   },
 ];

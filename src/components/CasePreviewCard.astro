@@ -1,0 +1,29 @@
+---
+import type { CaseOverview } from '../data/case-studies';
+
+interface Props {
+  item: CaseOverview;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="case-preview-card">
+  <div class="case-preview-card__media">
+    <img
+      src={item.image.src}
+      alt={item.image.alt}
+      width={item.image.width}
+      height={item.image.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="case-preview-card__content">
+    <div class="case-preview-card__copy">
+      <h2>{item.title}</h2>
+      <p>{item.copy}</p>
+    </div>
+    <a class="button button--secondary button--lg" href={item.href}>Подробнее</a>
+  </div>
+</article>

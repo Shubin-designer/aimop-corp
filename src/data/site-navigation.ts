@@ -3,12 +3,14 @@ export interface SiteLink {
   href: string;
   compact?: boolean;
   external?: boolean;
+  hidden?: boolean;
   icon?: string;
 }
 
 export interface NavigationMenuGroup {
   label?: string;
   tone?: 'default' | 'muted';
+  hidden?: boolean;
   links: SiteLink[];
 }
 
@@ -20,8 +22,21 @@ export interface PrimaryNavigationItem extends SiteLink {
 export interface FooterGroup {
   title: string;
   href?: string;
+  hidden?: boolean;
   links: SiteLink[];
 }
+
+const caseNavigationLinks: SiteLink[] = [
+  { label: 'Стоматология', href: '/cases/dentistry', icon: 'dental' },
+  { label: 'Бьюти', href: '/cases/beauty', icon: 'perfume' },
+  { label: 'БФЛ', href: '/cases/bfl', icon: 'scale' },
+  { label: 'HR', href: '/cases/hr', icon: 'users-group' },
+  { label: 'Логистика', href: '/cases/logistics', icon: 'box-seam' },
+];
+
+const industryNavigationLinks: SiteLink[] = [
+  { label: 'Бьюти', href: '/industries/beauty', icon: 'perfume' },
+];
 
 export const primaryNavigation: PrimaryNavigationItem[] = [
   {
@@ -30,10 +45,10 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
     href: '/product',
     menu: [{
       links: [
-        { label: 'Голосовые AI-агенты', href: '/product/voice-agents', icon: 'microphone' },
-        { label: 'Текстовые AI-агенты', href: '/product/text-agents', icon: 'message' },
-        { label: 'Интеграции', href: '/product/integrations', icon: 'sitemap' },
-        { label: 'Безопасность', href: '/product/security', icon: 'shield' },
+        { label: 'Голосовые AI‑агенты', href: '/product/voice-agents', icon: 'microphone' },
+        { label: 'Текстовые AI‑агенты', href: '/product/text-agents', icon: 'message' },
+        { label: 'Интеграции', href: '/product/integrations', icon: 'sitemap', hidden: true },
+        { label: 'Безопасность', href: '/product/security', icon: 'shield', hidden: true },
         { label: 'Стоимость', href: '/pricing', icon: 'currency-ruble' },
       ],
     }],
@@ -56,25 +71,12 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
       {
         label: 'Отрасли',
         tone: 'muted',
-        links: [
-          { label: 'Бьюти', href: '/industries/beauty', icon: 'perfume' },
-          { label: 'Логистика', href: '/industries/logistics', icon: 'box-seam' },
-          { label: 'Недвижимость', href: '/industries/real-estate', icon: 'building-skyscraper' },
-          { label: 'Ремонт', href: '/industries/repair', icon: 'tool' },
-          { label: 'Стоматология', href: '/industries/stomatology', icon: 'dental' },
-          { label: 'Строительство', href: '/industries/construction', icon: 'tools' },
-          { label: 'Онлайн-образование', href: '/industries/education', icon: 'school' },
-          { label: 'Фитнес и велнес', href: '/industries/fitness', icon: 'barbell' },
-          { label: 'Юридические услуги', href: '/industries/legal', icon: 'scale' },
-          { label: 'HR и рекрутинг', href: '/industries/hr', icon: 'users-group' },
-        ],
+        links: industryNavigationLinks,
       },
       {
         label: 'Кейсы',
         tone: 'muted',
-        links: [
-          { label: 'Бьюти', href: '/cases/beauty', icon: 'perfume' },
-        ],
+        links: caseNavigationLinks,
       },
     ],
   },
@@ -85,8 +87,8 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
     menu: [{
       links: [
         { label: 'Стать партнёром', href: '/for-partners/apply', icon: 'user-bolt' },
-        { label: 'Агентская программа', href: '/for-partners/agent-program', icon: 'user-plus' },
-        { label: 'Технологическое партнёрство', href: '/for-partners/technology-program', icon: 'user-star' },
+        { label: 'Агентская программа', href: '/for-partners/agent-program', icon: 'user-plus', hidden: true },
+        { label: 'Технологическое партнёрство', href: '/for-partners/technology-program', icon: 'user-star', hidden: true },
       ],
     }],
   },
@@ -99,7 +101,7 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
         label: 'Компания',
         links: [
           { label: 'О компании', href: '/company', icon: 'stack-2' },
-          { label: 'Карьера', href: '/company/careers', icon: 'trending-up' },
+          { label: 'Карьера', href: '/company/careers', icon: 'trending-up', hidden: true },
           { label: 'Контакты', href: '/contacts', icon: 'phone' },
           { label: 'Блог', href: '/blog', icon: 'book' },
         ],
@@ -107,6 +109,7 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
       {
         label: 'Поддержка',
         tone: 'muted',
+        hidden: true,
         links: [
           { label: 'Документация', href: '/docs', icon: 'file-text' },
           { label: 'Центр помощи', href: '/help', icon: 'help' },
@@ -130,10 +133,10 @@ export const footerGroups: FooterGroup[] = [
     title: 'Продукт',
     href: '/product',
     links: [
-      { label: 'Голосовые AI-агенты', href: '/product/voice-agents' },
-      { label: 'Текстовые AI-агенты', href: '/product/text-agents', compact: true },
-      { label: 'Интеграции', href: '/product/integrations' },
-      { label: 'Безопасность', href: '/product/security' },
+      { label: 'Голосовые AI‑агенты', href: '/product/voice-agents' },
+      { label: 'Текстовые AI‑агенты', href: '/product/text-agents', compact: true },
+      { label: 'Интеграции', href: '/product/integrations', hidden: true },
+      { label: 'Безопасность', href: '/product/security', hidden: true },
       { label: 'Стоимость', href: '/pricing' },
     ],
   },
@@ -149,33 +152,19 @@ export const footerGroups: FooterGroup[] = [
   },
   {
     title: 'Отрасли',
-    href: '/industries',
-    links: [
-      { label: 'Недвижимость', href: '/industries/real-estate' },
-      { label: 'Стоматология', href: '/industries/stomatology' },
-      { label: 'Бьюти', href: '/industries/beauty' },
-      { label: 'Фитнес и велнес', href: '/industries/fitness' },
-      { label: 'Ремонт', href: '/industries/repair' },
-      { label: 'HR и рекрутинг', href: '/industries/hr' },
-      { label: 'Юридические услуги', href: '/industries/legal' },
-      { label: 'Онлайн-образование', href: '/industries/education' },
-      { label: 'Логистика', href: '/industries/logistics' },
-      { label: 'Строительство', href: '/industries/construction' },
-    ],
+    links: industryNavigationLinks,
   },
   {
     title: 'Кейсы',
     href: '/cases',
-    links: [
-      { label: 'Бьюти', href: '/cases/beauty' },
-    ],
+    links: caseNavigationLinks,
   },
   {
     title: 'Партнёрам',
     href: '/for-partners',
     links: [
-      { label: 'Агентская программа', href: '/for-partners/agent-program', compact: true },
-      { label: 'Технологическое партнёрство', href: '/for-partners/technology-program' },
+      { label: 'Агентская программа', href: '/for-partners/agent-program', compact: true, hidden: true },
+      { label: 'Технологическое партнёрство', href: '/for-partners/technology-program', hidden: true },
       { label: 'Стать партнёром', href: '/for-partners/apply' },
     ],
   },
@@ -183,13 +172,14 @@ export const footerGroups: FooterGroup[] = [
     title: 'Компания',
     links: [
       { label: 'О компании', href: '/company' },
-      { label: 'Карьера', href: '/company/careers', compact: true },
+      { label: 'Карьера', href: '/company/careers', compact: true, hidden: true },
       { label: 'Контакты', href: '/contacts' },
       { label: 'Блог', href: '/blog' },
     ],
   },
   {
     title: 'Поддержка',
+    hidden: true,
     links: [
       { label: 'Документация', href: '/docs' },
       { label: 'Центр помощи', href: '/help', compact: true },
@@ -243,7 +233,11 @@ export const sitemapRoutes = [
   '/industries/logistics',
   '/industries/construction',
   '/cases',
+  '/cases/dentistry',
   '/cases/beauty',
+  '/cases/bfl',
+  '/cases/hr',
+  '/cases/logistics',
   '/for-partners',
   '/for-partners/agent-program',
   '/for-partners/technology-program',

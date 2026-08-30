@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './focus-modality';
 import { initVoiceOrbs } from './voice-orb';
 import { bindRussianTypography } from '../lib/russian-typography';
 
@@ -168,7 +169,6 @@ function initDemoForms(root: ParentNode = document) {
 function initDemoDialog(root: ParentNode = document) {
   const dialog = root.querySelector<HTMLDialogElement>('[data-demo-dialog]');
   const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-demo-close]');
-  const firstInput = dialog?.querySelector<HTMLInputElement>('[data-name-input]');
   const openers = Array.from(root.querySelectorAll<HTMLElement>('[data-demo-open]'));
   if (!dialog || !closeButton || openers.length === 0) return;
 
@@ -191,7 +191,7 @@ function initDemoDialog(root: ParentNode = document) {
     lockedScrollPosition = window.scrollY;
     siteLenis?.stop();
     dialog.showModal();
-    requestAnimationFrame(() => firstInput?.focus());
+    dialog.focus({ preventScroll: true });
   };
 
   const closeDialog = () => {
@@ -388,6 +388,14 @@ function initHeaderMenu(root: ParentNode = document) {
 
   const desktopNavigation = window.matchMedia('(min-width: 80rem)');
   const menuItems = Array.from(navigation.querySelectorAll<HTMLElement>('[data-nav-menu]'));
+  const closeTimers = new WeakMap<HTMLElement, number>();
+
+  const cancelScheduledClose = (item: HTMLElement) => {
+    const timer = closeTimers.get(item);
+    if (timer === undefined) return;
+    window.clearTimeout(timer);
+    closeTimers.delete(item);
+  };
 
   const closeDropdowns = (except?: HTMLElement) => {
     menuItems.forEach((item) => {
@@ -399,6 +407,7 @@ function initHeaderMenu(root: ParentNode = document) {
   };
 
   const openDropdown = (item: HTMLElement) => {
+    cancelScheduledClose(item);
     closeDropdowns(item);
     item.classList.add('is-open');
     item.querySelector<HTMLElement>('[data-nav-menu-trigger]')?.setAttribute('aria-expanded', 'true');
@@ -406,6 +415,7 @@ function initHeaderMenu(root: ParentNode = document) {
   };
 
   const closeDropdown = (item: HTMLElement) => {
+    cancelScheduledClose(item);
     item.classList.remove('is-open');
     item.querySelector<HTMLElement>('[data-nav-menu-trigger]')?.setAttribute('aria-expanded', 'false');
     item.querySelector<HTMLElement>('[data-nav-menu-panel]')?.setAttribute('aria-hidden', 'true');
@@ -426,7 +436,13 @@ function initHeaderMenu(root: ParentNode = document) {
       if (desktopNavigation.matches) openDropdown(item);
     });
     item.addEventListener('pointerleave', () => {
-      if (desktopNavigation.matches) closeDropdown(item);
+      if (!desktopNavigation.matches) return;
+
+      cancelScheduledClose(item);
+      closeTimers.set(item, window.setTimeout(() => {
+        closeTimers.delete(item);
+        if (!item.matches(':hover') && !item.contains(document.activeElement)) closeDropdown(item);
+      }, 80));
     });
     item.addEventListener('focusin', () => {
       if (desktopNavigation.matches) openDropdown(item);
@@ -438,6 +454,14 @@ function initHeaderMenu(root: ParentNode = document) {
       if (desktopNavigation.matches || !item.classList.contains('is-open')) openDropdown(item);
       else closeDropdown(item);
     });
+  });
+
+  // A floating header can become interactive while the pointer is already over
+  // it. In that case browsers do not always emit a fresh pointerenter event.
+  navigation.addEventListener('pointermove', (event) => {
+    if (!desktopNavigation.matches || !(event.target instanceof Element)) return;
+    const item = event.target.closest<HTMLElement>('[data-nav-menu]');
+    if (item && navigation.contains(item) && !item.classList.contains('is-open')) openDropdown(item);
   });
 
   button.addEventListener('click', () => {
@@ -480,7 +504,12 @@ function initHeaderMenu(root: ParentNode = document) {
   }, { passive: true });
 
   window.addEventListener('scroll', () => {
-    if (desktopNavigation.matches) closeDropdowns();
+    if (!desktopNavigation.matches) return;
+
+    const dropdownIsEngaged = menuItems.some((item) => (
+      item.matches(':hover') || item.contains(document.activeElement)
+    ));
+    if (!dropdownIsEngaged) closeDropdowns();
   }, { passive: true });
 }
 
@@ -526,6 +555,7 @@ function initScrollReveals(root: ParentNode = document) {
     '.section-title',
     '.section-copy',
     '.example-card',
+    '.case-preview-card',
     '.benefit-list > article',
     '.steps > article',
     '.alternative-copy > article',
@@ -675,78 +705,125 @@ function initHeroGradient(root: ParentNode = document) {
 function initLaunchSequence(root: ParentNode = document) {
   if (prefersReducedMotion) return;
 
-  const section = root.querySelector<HTMLElement>('.launch');
-  const steps = section ? Array.from(section.querySelectorAll<HTMLElement>('.steps > article')) : [];
-  const stepContents = steps
-    .map((step) => step.querySelector<HTMLElement>('.step-content'))
-    .filter((content): content is HTMLElement => Boolean(content));
-  const ending = section?.querySelector<HTMLElement>('.launch-ending');
-  if (!section || stepContents.length < 4 || !ending) return;
+  const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-step-sequence]'));
 
-  const media = gsap.matchMedia();
+  sections.forEach((section) => {
+    const stepContents = Array.from(section.querySelectorAll<HTMLElement>('.steps > article'))
+      .map((step) => step.querySelector<HTMLElement>('.step-content'))
+      .filter((content): content is HTMLElement => Boolean(content));
+    const ending = section.querySelector<HTMLElement>('.launch-ending');
+    if (stepContents.length < 4) return;
 
-  media.add('(min-width: 80rem)', () => {
-    const animatedElements = [...stepContents, ending];
-    const getEntryOffset = (element: HTMLElement) => (
-      Math.max(window.innerHeight - element.offsetTop + 64, window.innerHeight * 0.5)
-    );
+    const media = gsap.matchMedia();
 
-    const timeline = gsap.timeline({
-      defaults: { ease: 'power1.out' },
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.8,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    stepContents.forEach((content, index) => {
-      timeline.fromTo(
-        content,
-        { autoAlpha: 0, y: () => getEntryOffset(content) },
-        { autoAlpha: 1, y: 0, duration: 800, immediateRender: true },
-        index * 175,
+    media.add('(min-width: 80rem)', () => {
+      const animatedElements = ending ? [...stepContents, ending] : stepContents;
+      const getEntryOffset = (element: HTMLElement) => (
+        Math.max(window.innerHeight - element.offsetTop + 64, window.innerHeight * 0.5)
       );
+      const timeline = gsap.timeline({
+        defaults: { ease: 'power1.out' },
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      stepContents.forEach((content, index) => {
+        timeline.fromTo(
+          content,
+          { autoAlpha: 0, y: () => getEntryOffset(content) },
+          { autoAlpha: 1, y: 0, duration: 800, immediateRender: true },
+          index * 175,
+        );
+      });
+
+      if (ending) {
+        timeline.fromTo(
+          ending,
+          { autoAlpha: 0, y: () => getEntryOffset(ending) },
+          { autoAlpha: 1, y: 0, duration: 600, immediateRender: true },
+          1150,
+        );
+      } else {
+        const hold = { progress: 0 };
+        timeline.to(hold, { progress: 1, duration: 425, ease: 'none' }, 1325);
+      }
+
+      return () => {
+        timeline.scrollTrigger?.kill();
+        timeline.kill();
+        gsap.set(animatedElements, { clearProps: 'opacity,transform,visibility' });
+      };
     });
-
-    timeline.fromTo(
-      ending,
-      { autoAlpha: 0, y: () => getEntryOffset(ending) },
-      { autoAlpha: 1, y: 0, duration: 600, immediateRender: true },
-      1150,
-    );
-
-    return () => {
-      timeline.scrollTrigger?.kill();
-      timeline.kill();
-      gsap.set(animatedElements, { clearProps: 'opacity,transform,visibility' });
-    };
   });
 }
 
 function initCaseStack(root: ParentNode = document) {
   if (prefersReducedMotion) return;
 
-  const cards = Array.from(root.querySelectorAll<HTMLElement>('.case-list > .case'));
+  const cards = Array.from(root.querySelectorAll<HTMLElement>(
+    '.case-list > .case, .case-list > .case-final-group > .case',
+  ));
   if (cards.length < 2) return;
 
   const media = gsap.matchMedia();
 
   media.add('(min-width: 64rem)', () => {
+    const caseList = cards[0]?.parentElement;
+    const resolveCssLength = (value: string, element: HTMLElement) => {
+      const normalized = value.trim().toLowerCase();
+      const amount = Number.parseFloat(normalized) || 0;
+      const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+      if (normalized.endsWith('rem')) return amount * rootFontSize;
+      if (normalized.endsWith('em')) {
+        const elementFontSize = Number.parseFloat(getComputedStyle(element).fontSize) || rootFontSize;
+        return amount * elementFontSize;
+      }
+
+      return amount;
+    };
+    const readStackGeometry = (isFinalTransition = false) => {
+      const cardStyles = getComputedStyle(cards[0]);
+      const listStyles = caseList ? getComputedStyle(caseList) : null;
+      const stackTop = Number.parseFloat(cardStyles.top) || 0;
+      const fadeGapProperty = isFinalTransition
+        ? '--case-stack-final-fade-gap'
+        : '--case-stack-fade-gap';
+      const fadeDistanceProperty = isFinalTransition
+        ? '--case-stack-final-fade-distance'
+        : '--case-stack-fade-distance';
+      const fadeGap = caseList
+        ? resolveCssLength(listStyles?.getPropertyValue(fadeGapProperty) ?? '', caseList)
+        : 0;
+      const fadeDistance = caseList
+        ? resolveCssLength(listStyles?.getPropertyValue(fadeDistanceProperty) ?? '', caseList)
+        : 0;
+
+      return { stackTop, fadeGap, fadeDistance };
+    };
     const tweens = cards.slice(0, -1).map((card, index) => {
       const nextCard = cards[index + 1];
+      const isFinalTransition = index === cards.length - 2;
 
       return gsap.to(card, {
-        y: -12,
         scale: 0.96,
         autoAlpha: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: nextCard,
-          start: 'top 225px',
-          end: 'top 96px',
+          start: () => {
+            const { stackTop, fadeGap, fadeDistance } = readStackGeometry(isFinalTransition);
+            return `top ${stackTop + fadeGap + fadeDistance}px`;
+          },
+          end: () => {
+            const { stackTop, fadeGap } = readStackGeometry(isFinalTransition);
+            return `top ${stackTop + fadeGap}px`;
+          },
           scrub: true,
           invalidateOnRefresh: true,
         },

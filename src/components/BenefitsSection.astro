@@ -1,0 +1,69 @@
+---
+import HeroIcon from './HeroIcon.astro';
+import type { HeroIconName } from '../data/icon-names';
+
+export interface BenefitItem {
+  title: string;
+  copy: string;
+  icon?: HeroIconName;
+}
+
+interface Props {
+  items: readonly BenefitItem[];
+  overline?: string;
+  title?: string;
+  surface?: 'gradient' | 'subtle';
+  spacious?: boolean;
+}
+
+const {
+  items,
+  overline = '[ решение ]',
+  title = 'Что меняется после подключения',
+  surface = 'gradient',
+  spacious = false,
+} = Astro.props;
+
+const fallbackIcons = [
+  'icon-24-hours.svg',
+  'icon-chatbot.svg',
+  'icon-desktop-down.svg',
+  'icon-user-star.svg',
+  'icon-user-dollar.svg',
+] as const;
+---
+
+<section class:list={[
+  'solution',
+  'shell',
+  `solution--surface-${surface}`,
+  { 'solution--spacious': spacious },
+]}>
+  <div class="solution-layout">
+    <div class="solution-heading">
+      <p class="overline">{overline}</p>
+      <h2 class="section-title section-title--on-light">{title}</h2>
+    </div>
+    <div class="benefit-list">
+      {items.map((item, index) => (
+        <article>
+          {item.icon ? (
+            <span class="decorative-icon benefit-icon" aria-hidden="true">
+              <HeroIcon name={item.icon} />
+            </span>
+          ) : (
+            <span
+              class="decorative-icon benefit-icon benefit-icon--mask"
+              style={`--benefit-icon-image: url("/assets/${fallbackIcons[index % fallbackIcons.length]}")`}
+              aria-hidden="true"
+            ></span>
+          )}
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
